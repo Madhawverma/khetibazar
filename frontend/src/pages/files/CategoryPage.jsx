@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import '../style/CategoryPage.css';
 import ProductDetailPage from './ProductDetailPage.jsx';
+import machineryChart from '../../assets/machinery-chart.jpg';
 
 const PRODUCTS = [
   {
@@ -568,6 +569,25 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
               </select>
             </div>
           </div>
+
+          {activeCatTitle.includes('मशीनरी') && (
+            <div
+              style={{
+                background: '#ffffff',
+                borderRadius: 18,
+                border: '1px solid #dfe8dd',
+                padding: 12,
+                marginBottom: 18,
+                boxShadow: '0 6px 20px rgba(15,55,22,0.06)',
+              }}
+            >
+              <img
+                src={machineryChart}
+                alt="आधुनिक कृषि उपकरण — 52 मशीनें और औज़ार"
+                style={{ width: '100%', height: 'auto', borderRadius: 12, display: 'block' }}
+              />
+            </div>
+          )}
 
           <div className="kb-cp-grid">
             {filtered.map((item) => (
