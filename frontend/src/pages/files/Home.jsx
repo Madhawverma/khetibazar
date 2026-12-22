@@ -331,19 +331,19 @@ const RENTALS = [
     name: 'जॉन डियर 5310 ट्रैक्टर',
     rate: '₹850 / घंटा',
     location: 'बठिंडा, पंजाब',
-    image: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=600&q=80',
+    image: '/machines/machine-01.jpg',
   },
   {
     name: 'मल्टी-क्रॉप हार्वेस्टर',
     rate: '₹2,400 / एकड़',
     location: 'करनाल, हरियाणा',
-    image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
+    image: '/machines/machine-03.jpg',
   },
   {
     name: 'पावर रोटावेटर 7 फीट',
     rate: '₹500 / घंटा',
     location: 'भोपाल, मध्य प्रदेश',
-    image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80',
+    image: '/machines/machine-04.jpg',
   },
 ];
 
