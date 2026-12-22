@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import '../style/CategoryPage.css';
 import ProductDetailPage from './ProductDetailPage.jsx';
-import machineryChart from '../../assets/machinery-chart.jpg';
 
 const PRODUCTS = [
   {
@@ -251,104 +250,80 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
     );
   };
 
-  const MACHINERY_POSTS = [
-    {
-      id: 'mach-1',
-      name: 'महिंद्रा 575 DI ट्रैक्टर (45 HP)',
-      price: '₹800',
-      unit: '/ घंटा',
-      minOrder: 'न्यूनतम: 2 घंटे',
-      location: 'लुधियाना, पंजाब',
-      type: 'ट्रैक्टर',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 'mach-2',
-      name: 'कंबाइन हार्वेस्टर (मल्टी-क्रॉप)',
-      price: '₹2,200',
-      unit: '/ एकड़',
-      minOrder: 'न्यूनतम: 1 एकड़',
-      location: 'हिसार, हरियाणा',
-      type: 'कंबाइन हार्वेस्टर',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 'mach-3',
-      name: 'हैवी ड्यूटी रोटावेटर (7 फीट)',
-      price: '₹550',
-      unit: '/ घंटा',
-      minOrder: 'न्यूनतम: 2 घंटे',
-      location: 'जयपुर, राजस्थान',
-      type: 'रोटावेटर',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 'mach-4',
-      name: 'सीड ड्रिल व मल्टी-क्रॉप प्लांटर',
-      price: '₹650',
-      unit: '/ घंटा',
-      minOrder: 'न्यूनतम: 3 घंटे',
-      location: 'सीहोर, मध्य प्रदेश',
-      type: 'सीड ड्रिल',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 'mach-5',
-      name: 'गेहूं व धान थ्रेशर मशीन',
-      price: '₹900',
-      unit: '/ घंटा',
-      minOrder: 'न्यूनतम: 2 घंटे',
-      location: 'करनाल, हरियाणा',
-      type: 'थ्रेशर',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 'mach-6',
-      name: 'पावर टिलर / पावर वीडर',
-      price: '₹400',
-      unit: '/ घंटा',
-      minOrder: 'न्यूनतम: 2 घंटे',
-      location: 'नासिक, महाराष्ट्र',
-      type: 'पावर टिलर',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 'mach-7',
-      name: 'बैटरी व पावर स्प्रेयर पंप',
-      price: '₹250',
-      unit: '/ दिन',
-      minOrder: 'न्यूनतम: 1 दिन',
-      location: 'इंदौर, मध्य प्रदेश',
-      type: 'स्प्रेयर मशीन',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      id: 'mach-8',
-      name: 'हाइड्रोलिक ट्रैक्टर ट्रॉली / टिपर',
-      price: '₹1,200',
-      unit: '/ दिन',
-      minOrder: 'न्यूनतम: 1 दिन',
-      location: 'बठिंडा, पंजाब',
-      type: 'ट्रैक्टर ट्रॉली',
-      badge: 'किराये पर',
-      image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=600&q=80',
-    },
+  const MACHINERY_NAMES = [
+    'ट्रैक्टर',
+    'मिनी ट्रैक्टर',
+    'कंबाइन हार्वेस्टर',
+    'रोटावेटर',
+    'कल्टीवेटर',
+    'हैरो (डिस्क हैरो)',
+    'प्लाऊ / हल',
+    'एमबी प्लाऊ',
+    'सीड ड्रिल',
+    'मल्टी-क्रॉप प्लांटर',
+    'जीरो टिल सीड ड्रिल',
+    'थ्रेशर',
+    'धान थ्रेशर',
+    'गेहूं थ्रेशर',
+    'मक्का थ्रेशर',
+    'पावर टिलर',
+    'पावर वीडर',
+    'ब्रश कटर',
+    'चाफ कटर / कुट्टी मशीन',
+    'रीपर / बाइंडर',
+    'लेज़र लैंड लेवलर',
+    'स्ट्रॉ रीपर (भूसा मशीन)',
+    'बेलर मशीन',
+    'मल्चर मशीन',
+    'पोस्ट होल डिगर (गड्ढा मशीन)',
+    'आलू बोने की मशीन',
+    'आलू खुदाई मशीन',
+    'गन्ना कटर मशीन',
+    'स्प्रेयर मशीन',
+    'बैटरी स्प्रेयर पंप',
+    'पावर स्प्रेयर',
+    'ट्रैक्टर माउंटेड बूम स्प्रेयर',
+    'वाटर पंप / डीजल इंजन',
+    'सबमर्सिबल पंप',
+    'सोलर वाटर पंप',
+    'ड्रिप सिंचाई किट',
+    'स्प्रिंकलर सेट',
+    'ट्रैक्टर ट्रॉली',
+    'हाइड्रोलिक टिपर',
+    'सीड ग्रेडिंग मशीन',
+    'आटा चक्की',
+    'दाल मिल मशीन',
+    'ऑयल एक्सपेलर (कोल्हू)',
+    'हैप्पी सीडर',
+    'सुपर सीडर',
+    'खुरपी',
+    'फावड़ा / कुदाल',
+    'दरांती / हंसिया',
+    'कुल्हाड़ी',
+    'प्रूनिंग कैंची / कटर',
+    'गार्डन रेक / पंजा',
+    'हैंड स्प्रेयर',
   ];
+
+  const MACHINERY_POSTS = MACHINERY_NAMES.map((name, idx) => ({
+    id: `mach-${idx + 1}`,
+    name,
+    price: `₹${(idx % 6 === 0 ? 800 : 300 + (idx % 5) * 150)}`,
+    unit: idx >= 45 ? '/ पीस' : '/ घंटा',
+    minOrder: idx >= 45 ? 'बिक्री के लिए' : 'किराए पर उपलब्ध',
+    location: ['इंदौर, मध्य प्रदेश', 'लुधियाना, पंजाब', 'जयपुर, राजस्थान', 'करनाल, हरियाणा', 'नासिक, महाराष्ट्र'][idx % 5],
+    type: name,
+    badge: idx >= 45 ? 'बिक्री के लिए' : 'किराये पर',
+    image: `/machines/machine-${String(idx + 1).padStart(2, '0')}.jpg`,
+  }));
 
   const categoryPosts =
     activeCatTitle === 'सभी श्रेणियां' || activeCatTitle === 'All Categories'
       ? PRODUCTS
       : activeCatTitle.includes('मशीनरी')
-      ? MACHINERY_POSTS.map((m) =>
-          activeSubcat ? { ...m, name: `${activeSubcat} — ${m.name}` } : m
-        )
+      ? activeSubcat
+        ? MACHINERY_POSTS.filter((m) => m.name === activeSubcat)
+        : MACHINERY_POSTS
       : PRODUCTS.map((p, idx) => ({
           ...p,
           id: `${activeCatTitle}-${idx}`,
@@ -569,25 +544,6 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
               </select>
             </div>
           </div>
-
-          {activeCatTitle.includes('मशीनरी') && (
-            <div
-              style={{
-                background: '#ffffff',
-                borderRadius: 18,
-                border: '1px solid #dfe8dd',
-                padding: 12,
-                marginBottom: 18,
-                boxShadow: '0 6px 20px rgba(15,55,22,0.06)',
-              }}
-            >
-              <img
-                src={machineryChart}
-                alt="आधुनिक कृषि उपकरण — 52 मशीनें और औज़ार"
-                style={{ width: '100%', height: 'auto', borderRadius: 12, display: 'block' }}
-              />
-            </div>
-          )}
 
           <div className="kb-cp-grid">
             {filtered.map((item) => (
