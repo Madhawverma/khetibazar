@@ -188,32 +188,114 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
     );
   };
 
-  const MACHINERY_IMAGES = [
-    'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=600&q=80',
+  const MACHINERY_POSTS = [
+    {
+      id: 'mach-1',
+      name: 'महिंद्रा 575 DI ट्रैक्टर (45 HP)',
+      price: '₹800',
+      unit: '/ घंटा',
+      minOrder: 'न्यूनतम: 2 घंटे',
+      location: 'लुधियाना, पंजाब',
+      type: 'ट्रैक्टर',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      id: 'mach-2',
+      name: 'कंबाइन हार्वेस्टर (मल्टी-क्रॉप)',
+      price: '₹2,200',
+      unit: '/ एकड़',
+      minOrder: 'न्यूनतम: 1 एकड़',
+      location: 'हिसार, हरियाणा',
+      type: 'कंबाइन हार्वेस्टर',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      id: 'mach-3',
+      name: 'हैवी ड्यूटी रोटावेटर (7 फीट)',
+      price: '₹550',
+      unit: '/ घंटा',
+      minOrder: 'न्यूनतम: 2 घंटे',
+      location: 'जयपुर, राजस्थान',
+      type: 'रोटावेटर',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      id: 'mach-4',
+      name: 'सीड ड्रिल व मल्टी-क्रॉप प्लांटर',
+      price: '₹650',
+      unit: '/ घंटा',
+      minOrder: 'न्यूनतम: 3 घंटे',
+      location: 'सीहोर, मध्य प्रदेश',
+      type: 'सीड ड्रिल',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      id: 'mach-5',
+      name: 'गेहूं व धान थ्रेशर मशीन',
+      price: '₹900',
+      unit: '/ घंटा',
+      minOrder: 'न्यूनतम: 2 घंटे',
+      location: 'करनाल, हरियाणा',
+      type: 'थ्रेशर',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      id: 'mach-6',
+      name: 'पावर टिलर / पावर वीडर',
+      price: '₹400',
+      unit: '/ घंटा',
+      minOrder: 'न्यूनतम: 2 घंटे',
+      location: 'नासिक, महाराष्ट्र',
+      type: 'पावर टिलर',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      id: 'mach-7',
+      name: 'बैटरी व पावर स्प्रेयर पंप',
+      price: '₹250',
+      unit: '/ दिन',
+      minOrder: 'न्यूनतम: 1 दिन',
+      location: 'इंदौर, मध्य प्रदेश',
+      type: 'स्प्रेयर मशीन',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      id: 'mach-8',
+      name: 'हाइड्रोलिक ट्रैक्टर ट्रॉली / टिपर',
+      price: '₹1,200',
+      unit: '/ दिन',
+      minOrder: 'न्यूनतम: 1 दिन',
+      location: 'बठिंडा, पंजाब',
+      type: 'ट्रैक्टर ट्रॉली',
+      badge: 'किराये पर',
+      image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=600&q=80',
+    },
   ];
 
   const categoryPosts =
     activeCatTitle === 'सभी श्रेणियां' || activeCatTitle === 'All Categories'
       ? PRODUCTS
+      : activeCatTitle.includes('मशीनरी')
+      ? MACHINERY_POSTS.map((m) =>
+          activeSubcat ? { ...m, name: `${activeSubcat} — ${m.name}` } : m
+        )
       : PRODUCTS.map((p, idx) => ({
           ...p,
           id: `${activeCatTitle}-${idx}`,
           name: `${activeSubcat || activeCatTitle} — पोस्ट #${idx + 1}`,
           type: activeCatTitle,
           badge:
-            activeCatTitle.includes('मशीनरी') || activeCatTitle.includes('सिंचाई') || activeCatTitle.includes('ज़मीन')
+            activeCatTitle.includes('सिंचाई') || activeCatTitle.includes('ज़मीन')
               ? 'किराये पर'
               : 'बिक्री के लिए',
-          image: activeCatTitle.includes('मशीनरी')
-            ? MACHINERY_IMAGES[idx % MACHINERY_IMAGES.length]
-            : currentCategory?.image || p.image,
+          image: currentCategory?.image || p.image,
         }));
 
   const filtered = categoryPosts.filter((p) => {
