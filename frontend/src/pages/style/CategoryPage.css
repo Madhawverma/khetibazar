@@ -472,3 +472,27 @@
   }
 }
 
+
+/* Full-width layout without sidebar + bigger product cards */
+.kb-cp-layout {
+  grid-template-columns: 1fr !important;
+}
+
+.kb-filters-card {
+  display: none !important;
+}
+
+.kb-cp-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 22px !important;
+}
+
+.kb-prod-img {
+  height: 220px !important;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.kb-prod-card h3 {
+  font-size: 17px !important;
+}
