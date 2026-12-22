@@ -319,7 +319,7 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
 
   const categoryPosts =
     activeCatTitle === 'सभी श्रेणियां' || activeCatTitle === 'All Categories'
-      ? PRODUCTS
+      ? [...MACHINERY_POSTS, ...PRODUCTS]
       : activeCatTitle.includes('मशीनरी')
       ? activeSubcat
         ? MACHINERY_POSTS.filter((m) => m.name === activeSubcat)
