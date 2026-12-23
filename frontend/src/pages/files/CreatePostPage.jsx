@@ -1160,7 +1160,7 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                       }
                     }
                     if (step === 3) {
-                      if (!location?.trim()) {
+                      if (!city?.trim()) {
                         alert('कृपया स्थान (शहर / राज्य) दर्ज करें');
                         return;
                       }
