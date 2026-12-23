@@ -1022,7 +1022,7 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                           }}
                         >
                           <div style={{ fontSize: 14, fontWeight: 800, color: '#151515' }}>{d} दिन</div>
-                          <div style={{ fontSize: 11.5, color: '#647467', margin: '2px 0 6px' }}>मंज़ूरी से {d} दिन तक</div>
+                          <div style={{ fontSize: 11.5, color: '#647467', margin: '2px 0 6px' }}>सीधे {d} दिन तक</div>
                           <strong style={{ fontSize: 13, color: '#075b20' }}>मुफ़्त</strong>
                         </button>
                       );
@@ -1032,7 +1032,7 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
 
                 <div style={{ background: '#eff3ee', borderRadius: 12, padding: 14, fontSize: 13 }}>
                   <div style={{ fontWeight: 700, color: '#1f2e21', paddingBottom: 8, marginBottom: 8, borderBottom: '1px solid #d5e0d4' }}>
-                    मंज़ूरी से {duration} दिन तक आपकी पोस्ट दिखेगी
+                    सीधे {duration} दिन तक आपकी पोस्ट दिखेगी
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, color: '#151515' }}>
                     <span>कुल</span>
