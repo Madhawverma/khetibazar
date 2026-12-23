@@ -453,6 +453,7 @@ const SUBCATEGORIES_BY_ID = {
 export default function CategoriesScreen({ onSelectTab }) {
   const [selectedCat, setSelectedCat] = useState(null);
   const [selectedSub, setSelectedSub] = useState('');
+  const [dealTab, setDealTab] = useState('all');
 
   if (selectedCat) {
     const subs = SUBCATEGORIES_BY_ID[selectedCat.id] || [
@@ -460,12 +461,20 @@ export default function CategoriesScreen({ onSelectTab }) {
       { name: 'लोकप्रिय', icon: '🔥' },
       { name: 'थोक सौदे', icon: '📦' },
     ];
-    const items =
+    const hasRentSell = ['machinery', 'vehicles', 'land'].includes(selectedCat.id);
+    const baseItems =
       selectedCat.id === 'machinery'
         ? selectedSub
           ? MACHINERY_DATA.filter((m) => m.title.includes(selectedSub) || selectedSub.includes(m.title))
           : MACHINERY_DATA
         : [...PRODUCTS_DATA, ...RENTALS_DATA];
+    const items = hasRentSell && dealTab !== 'all'
+      ? baseItems.filter((item) =>
+          dealTab === 'rent'
+            ? item.badge?.includes('किरा')
+            : item.badge?.includes('बिक्री')
+        )
+      : baseItems;
 
     return (
       <View style={styles.root}>
@@ -480,6 +489,24 @@ export default function CategoriesScreen({ onSelectTab }) {
         </View>
 
         <ScrollView contentContainerStyle={styles.detailScroll} showsVerticalScrollIndicator={false}>
+          {hasRentSell && (
+            <View style={styles.dealToggle}>
+              {[
+                { id: 'all', label: 'सभी' },
+                { id: 'rent', label: '🚜 किराए पर (Rent)' },
+                { id: 'sell', label: '🏷️ बिक्री (Sell)' },
+              ].map((t) => (
+                <TouchableOpacity
+                  key={t.id}
+                  style={[styles.dealBtn, dealTab === t.id && styles.dealBtnActive]}
+                  onPress={() => setDealTab(t.id)}
+                >
+                  <Text style={[styles.dealText, dealTab === t.id && styles.dealTextActive]}>{t.label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
+
           {/* Horizontal Subcategory Pills with Icons */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.subScroll}>
             <TouchableOpacity
@@ -611,6 +638,23 @@ const styles = StyleSheet.create({
   title: { fontSize: 14.5, fontWeight: '800' },
   hi: { fontSize: 13, color: '#3b4e3e', marginTop: 2, fontWeight: '600' },
   detailScroll: { paddingBottom: 28 },
+  dealToggle: {
+    flexDirection: 'row',
+    backgroundColor: '#e4ece4',
+    borderRadius: 999,
+    padding: 3,
+    marginHorizontal: 14,
+    marginTop: 12,
+  },
+  dealBtn: {
+    flex: 1,
+    paddingVertical: 8,
+    borderRadius: 999,
+    alignItems: 'center',
+  },
+  dealBtnActive: { backgroundColor: '#1b7a3d' },
+  dealText: { fontSize: 12, fontWeight: '700', color: '#2b3d2e' },
+  dealTextActive: { color: '#ffffff' },
   subScroll: { paddingHorizontal: 14, paddingVertical: 12, gap: 8 },
   subPill: {
     backgroundColor: '#ffffff',

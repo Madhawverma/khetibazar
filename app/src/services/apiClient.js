@@ -1,8 +1,11 @@
+const BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://khetibazar.onrender.com/api';
+
 export const API_CONFIG = {
-  AUTH_URL: process.env.EXPO_PUBLIC_AUTH_URL || 'http://localhost:4001/api/auth',
-  POST_URL: process.env.EXPO_PUBLIC_POST_URL || 'http://localhost:4002/api/posts',
-  MARKET_URL: process.env.EXPO_PUBLIC_MARKET_URL || 'http://localhost:4003/api/market',
-  PROFILE_URL: process.env.EXPO_PUBLIC_PROFILE_URL || 'http://localhost:4004/api/profile',
+  BASE_URL,
+  AUTH_URL: process.env.EXPO_PUBLIC_AUTH_URL || `${BASE_URL}/auth`,
+  POST_URL: process.env.EXPO_PUBLIC_POST_URL || `${BASE_URL}/posts`,
+  MARKET_URL: process.env.EXPO_PUBLIC_MARKET_URL || `${BASE_URL}/market`,
+  PROFILE_URL: process.env.EXPO_PUBLIC_PROFILE_URL || `${BASE_URL}/profile`,
 };
 
 export async function apiRequest(url, options = {}) {

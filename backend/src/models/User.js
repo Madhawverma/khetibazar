@@ -1,0 +1,16 @@
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, default: 'Kisan' },
+    phone: { type: String, required: true, unique: true },
+    initials: { type: String, default: 'KB' },
+    role: { type: String, default: 'सत्यापित किसान' },
+    location: { type: String, default: 'इंदौर, मध्य प्रदेश' },
+    walletPoints: { type: Number, default: 50 },
+    verified: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('User', userSchema);

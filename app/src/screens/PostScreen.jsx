@@ -11,7 +11,7 @@ import {
   Alert,
 } from 'react-native';
 import BottomTabBar from '../components/BottomTabBar';
-import { ALL_UNITS } from '../data/homeData';
+import { ALL_UNITS, CATEGORIES as ALL_CATEGORIES } from '../data/homeData';
 
 const POST_TYPES = [
   { id: 'sale', label: '🏷️ बिक्री (Sell)' },
@@ -19,13 +19,11 @@ const POST_TYPES = [
   { id: 'buy', label: '🛒 खरीदना (Buy)' },
 ];
 
-const CATEGORIES = [
-  { title: 'कृषि मशीनरी व उपकरण', subs: ['ट्रैक्टर', 'कंबाइन हार्वेस्टर', 'रोटावेटर', 'सीड ड्रिल', 'थ्रेशर', 'पावर टिलर', 'स्प्रेयर पंप', 'ट्रैक्टर ट्रॉली'] },
-  { title: 'अनाज व दालें', subs: ['गेहूं', 'चावल / धान', 'मक्का', 'चना', 'सोयाबीन', 'सरसों'] },
-  { title: 'सब्ज़ियां व फल', subs: ['टमाटर', 'प्याज़', 'आलू', 'हरी मिर्च', 'आम', 'केला'] },
-  { title: 'बीज व उर्वरक', subs: ['गेहूं बीज', 'धान बीज', 'जैविक खाद', 'यूरिया / डीएपी', 'वर्मीकम्पोस्ट'] },
-  { title: 'डेयरी व पशुधन', subs: ['गाय', 'भैंस', 'बकरी', 'ताज़ा दूध', 'देसी घी'] },
-];
+const CATEGORIES = ALL_CATEGORIES.map((c) => ({
+  title: c.hi,
+  icon: c.icon,
+  subs: [c.hi],
+}));
 
 const UNITS = ALL_UNITS;
 
