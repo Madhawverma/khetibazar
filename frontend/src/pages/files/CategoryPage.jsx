@@ -259,24 +259,26 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
         <aside className="kb-filters-card">
           <div className="kb-filters-head">Filters</div>
           <div className="kb-filters-body">
-            <div className="kb-filter-group">
-              <h4>Listing Type</h4>
-              {[
-                { id: 'all', label: 'All (Buy & Rent)' },
-                { id: 'buy', label: 'Buy (Bulk / Own)' },
-                { id: 'rent', label: 'Rent (Hourly / Lease)' },
-              ].map((opt) => (
-                <label key={opt.id} className="kb-filter-opt">
-                  <input
-                    type="radio"
-                    name="listingType"
-                    checked={listingType === opt.id}
-                    onChange={() => setListingType(opt.id)}
-                  />
-                  {opt.label}
-                </label>
-              ))}
-            </div>
+            {(activeCatTitle.includes('मशीनरी') || activeCatTitle.includes('ज़मीन')) && (
+              <div className="kb-filter-group">
+                <h4>Listing Type</h4>
+                {[
+                  { id: 'all', label: 'सभी (बेचने व किराए पर)' },
+                  { id: 'buy', label: 'बेचने के लिए (For Sale)' },
+                  { id: 'rent', label: 'किराए पर (On Rent)' },
+                ].map((opt) => (
+                  <label key={opt.id} className="kb-filter-opt">
+                    <input
+                      type="radio"
+                      name="listingType"
+                      checked={listingType === opt.id}
+                      onChange={() => setListingType(opt.id)}
+                    />
+                    {opt.label}
+                  </label>
+                ))}
+              </div>
+            )}
 
             <div className="kb-filter-group">
               <h4>Price Range (₹ / quintal)</h4>
