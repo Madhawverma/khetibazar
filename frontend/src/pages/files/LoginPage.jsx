@@ -304,7 +304,7 @@ export default function LoginPage({ onBack, onSuccess }) {
                       name: info.name || 'Kisan',
                       email: info.email || '',
                       picture: info.picture || '',
-                      phone: info.sub ? `g-${info.sub.slice(-10)}` : '',
+                      phone: '',
                       initials: (info.name || 'KB').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
                     };
                     localStorage.setItem('kb_user', JSON.stringify(userObj));
