@@ -142,12 +142,14 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
 
   useEffect(() => {
     if (activeCatTitle) {
-      const target = `/category/${encodeURIComponent(activeCatTitle)}`;
+      const target = activeSubcat
+        ? `/category/${encodeURIComponent(activeCatTitle)}/${encodeURIComponent(activeSubcat)}`
+        : `/category/${encodeURIComponent(activeCatTitle)}`;
       if (window.location.pathname !== target) {
         window.history.pushState({}, '', target);
       }
     }
-  }, [activeCatTitle]);
+  }, [activeCatTitle, activeSubcat]);
   const [activeSubcat, setActiveSubcat] = useState(subcategoryTitle);
   const [activeType, setActiveType] = useState('');
   const [priceRange, setPriceRange] = useState('all');
