@@ -596,6 +596,8 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
                 <option value="popular">Popular First</option>
                 <option value="low">Price: Low to High</option>
                 <option value="high">Price: High to Low</option>
+                <option value="sell">For Sale (Sell)</option>
+                <option value="rent">For Rent (Rent)</option>
               </select>
             </div>
           </div>
