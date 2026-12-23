@@ -32,7 +32,7 @@ const getSubIcon = (label) => {
   return key ? HI_SUB_ICONS[key] : '🌱';
 };
 
-export default function CreatePostPage({ categories = [], onBack }) {
+export default function CreatePostPage({ categories = [], lang = 'hi', onBack }) {
   const [step, setStep] = useState(1);
   const [postType, setPostType] = useState('बेचें');
   const [category, setCategory] = useState(categories[0]?.title || 'अनाज');
@@ -545,7 +545,7 @@ export default function CreatePostPage({ categories = [], onBack }) {
                               }}
                             />
                             <div style={{ fontSize: 11.5, fontWeight: 800, color: '#151515', lineHeight: 1.2 }}>
-                              {c.title}
+                              {lang === 'hi' ? c.title : (c.titleEn || c.title)}
                             </div>
                             {isActive && (
                               <span
