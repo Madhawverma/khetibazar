@@ -687,7 +687,19 @@ function Home() {
     }
   };
   const [toast, setToast] = useState('');
+  const [categories, setCategories] = useState(CATEGORIES);
   const catGridRef = useRef(null);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/market/categories`)
+      .then((r) => r.json())
+      .then((res) => {
+        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+          setCategories(res.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const el = catGridRef.current;
