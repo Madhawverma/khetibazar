@@ -325,7 +325,9 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
               <button
                 key={s.id}
                 type="button"
-                onClick={() => setStep(s.id)}
+                onClick={() => {
+                  if (s.id <= step) setStep(s.id);
+                }}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -1073,7 +1075,31 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
               {step < 4 ? (
                 <button
                   type="button"
-                  onClick={() => setStep((s) => Math.min(4, s + 1))}
+                  onClick={() => {
+                    if (step === 1 && !category) {
+                      alert('कृपया एक श्रेणी चुनें');
+                      return;
+                    }
+                    if (step === 2) {
+                      if (!title?.trim()) {
+                        alert('कृपया शीर्षक / नाम दर्ज करें');
+                        return;
+                      }
+                      if (!price?.trim() && !rentRate?.trim()) {
+                        alert('कृपया कीमत या किराया दर्ज करें');
+                        return;
+                      }
+                      if (!location?.trim()) {
+                        alert('कृपया स्थान (शहर / राज्य) दर्ज करें');
+                        return;
+                      }
+                    }
+                    if (step === 3 && (!phone?.trim() || phone.replace(/\D/g, '').length < 10)) {
+                      alert('कृपया सही 10 अंकों का फ़ोन नंबर दर्ज करें');
+                      return;
+                    }
+                    setStep((s) => Math.min(4, s + 1));
+                  }}
                   style={{
                     padding: '10px 24px',
                     borderRadius: 10,
