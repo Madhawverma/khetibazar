@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { CATEGORIES_DATA } = require('../data/categoriesData');
 
 const MANDI_RATES = [
   { crop: 'गेहूं (शरबती)', mandi: 'इंदौर, मध्य प्रदेश', price: '₹2,420 / क्विंटल', change: '+2.4%', up: true },
@@ -27,7 +28,13 @@ const CATEGORIES = [
 ];
 
 router.get('/categories', (_req, res) => {
-  res.json({ success: true, data: CATEGORIES });
+  res.json({ success: true, total: CATEGORIES_DATA.length, data: CATEGORIES_DATA });
+});
+
+router.get('/categories/:id', (req, res) => {
+  const cat = CATEGORIES_DATA.find((c) => c.id === req.params.id);
+  if (!cat) return res.status(404).json({ success: false, message: 'Category not found' });
+  return res.json({ success: true, data: cat });
 });
 
 router.get('/mandi-rates', (_req, res) => {
