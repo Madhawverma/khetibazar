@@ -236,18 +236,6 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                   <div style={{ fontSize: 12, color: '#647467' }}>अब सभी को दिख रही है</div>
                 </div>
               </div>
-                  </div>
-                </div>
-                <span style={{ background: '#fef3c7', color: '#92400e', fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 6 }}>अभी</span>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                <span style={{ width: 22, height: 22, borderRadius: 999, border: '1.5px solid #9aa89b', background: '#ffffff', flexShrink: 0 }} />
-                <div>
-                  <strong style={{ fontSize: 13.5 }}>सबको दिखेगी</strong>
-                  <div style={{ fontSize: 12, color: '#647467' }}>पोस्ट दिखते ही हम आपको बता देंगे।</div>
-                </div>
-              </div>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, padding: '10px 0 6px' }}>
