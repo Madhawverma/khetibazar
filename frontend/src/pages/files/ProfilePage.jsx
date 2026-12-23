@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LANGUAGES } from '../../i18n.js';
+import { LANGUAGES, PROFILE_TEXT } from '../../i18n.js';
 import Footer from './Footer.jsx';
 import ProfileInfo from '../../components/Profile/ProfileInfo.jsx';
 import '../style/ProfilePage.css';
@@ -171,13 +171,13 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
           {/* Section 1: आपकी गतिविधि */}
           <div style={{ padding: '14px 0 8px', borderBottom: '1px solid #efe7de' }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: '#6b6055', padding: '0 14px 8px' }}>
-              {isHi ? 'आपकी गतिविधि' : 'Your Activity'}
+              {(PROFILE_TEXT[lang] || PROFILE_TEXT.en).yourActivity}
             </div>
             {[
-              { id: 'posts', icon: '📋', label: isHi ? 'मेरी पोस्ट' : 'My Posts' },
-              { id: 'saved', icon: '♡', label: isHi ? 'सेव की हुई पोस्ट' : 'Saved Posts' },
-              { id: 'ads', icon: '✨', label: isHi ? 'मेरे विज्ञापन' : 'My Ads' },
-              { id: 'notifications', icon: '🔔', label: isHi ? 'सूचनाएं' : 'Notifications' },
+              { id: 'posts', icon: '📋', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).myPosts },
+              { id: 'saved', icon: '♡', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).savedPosts },
+              { id: 'ads', icon: '✨', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).myAds },
+              { id: 'notifications', icon: '🔔', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).notifications },
             ].map((item) => (
               <button key={item.id} type="button" onClick={() => setActive(item.id)} style={navItemStyle(item.id)}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -192,11 +192,11 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
           {/* Section 2: सेटिंग */}
           <div style={{ padding: '14px 0 8px', borderBottom: '1px solid #efe7de' }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: '#6b6055', padding: '0 14px 8px' }}>
-              {isHi ? 'सेटिंग' : 'Settings'}
+              {(PROFILE_TEXT[lang] || PROFILE_TEXT.en).settings}
             </div>
             {[
-              { id: 'profile', icon: '👤', label: isHi ? 'प्रोफ़ाइल' : 'Profile' },
-              { id: 'language', icon: '文A', label: isHi ? 'भाषा' : 'Language' },
+              { id: 'profile', icon: '👤', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).profileInfo },
+              { id: 'language', icon: '文A', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).selectLanguage },
               { id: 'blocked', icon: '⊘', label: isHi ? 'ब्लॉक किए गए लोग' : 'Blocked Users' },
               { id: 'privacy', icon: '🔒', label: isHi ? 'गोपनीयता और विज्ञापन' : 'Privacy & Ads' },
             ].map((item) => (
@@ -324,7 +324,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
 
           {active === 'language' && (
             <div>
-              <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'भाषा चुनें' : 'Select Language'}</h2>
+              <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 900 }}>{(PROFILE_TEXT[lang] || PROFILE_TEXT.en).selectLanguage}</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
                 {LANGUAGES.map((l) => (
                   <button
@@ -361,7 +361,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
 
           {active === 'ads' && (
             <div>
-              <h2 style={{ margin: '0 0 14px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'मेरे विज्ञापन' : 'My Ads'}</h2>
+              <h2 style={{ margin: '0 0 14px', fontSize: 20, fontWeight: 900 }}>{(PROFILE_TEXT[lang] || PROFILE_TEXT.en).myAds}</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
                 {[
                   { title: isHi ? 'बेसिक बूस्ट (7 दिन)' : 'Basic Boost (7 Days)', price: '₹99', desc: isHi ? 'आपकी पोस्ट को 3x ज़्यादा किसान देखेंगे' : 'Get 3x more views from farmers' },
