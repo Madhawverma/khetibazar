@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import '../style/CategoryPage.css';
 import ProductDetailPage from './ProductDetailPage.jsx';
 
@@ -139,6 +139,15 @@ const getSubIcon = (label) => {
 function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle = '', categories = [], onBack, lang = 'hi' }) {
   const isHi = lang === 'hi';
   const [activeCatTitle, setActiveCatTitle] = useState(categoryTitle);
+
+  useEffect(() => {
+    if (activeCatTitle) {
+      const target = `/category/${encodeURIComponent(activeCatTitle)}`;
+      if (window.location.pathname !== target) {
+        window.history.pushState({}, '', target);
+      }
+    }
+  }, [activeCatTitle]);
   const [activeSubcat, setActiveSubcat] = useState(subcategoryTitle);
   const [activeType, setActiveType] = useState('');
   const [priceRange, setPriceRange] = useState('all');
