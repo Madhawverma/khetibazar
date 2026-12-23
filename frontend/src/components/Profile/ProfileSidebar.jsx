@@ -40,7 +40,6 @@ export default function ProfileSidebar({ profile, active, setActive, isHi, onLog
           { id: 'posts', icon: '📋', label: isHi ? 'मेरी पोस्ट' : 'My Posts' },
           { id: 'saved', icon: '♡', label: isHi ? 'सेव की हुई पोस्ट' : 'Saved Posts' },
           { id: 'ads', icon: '✨', label: isHi ? 'मेरे विज्ञापन' : 'My Ads' },
-          { id: 'wallet', icon: '👛', label: isHi ? 'वॉलेट' : 'Wallet', badge: isHi ? `${profile.points} पॉइंट` : `${profile.points} pts` },
           { id: 'notifications', icon: '🔔', label: isHi ? 'सूचनाएं' : 'Notifications' },
         ].map((item) => (
           <button key={item.id} type="button" onClick={() => setActive(item.id)} style={navItemStyle(item.id)}>

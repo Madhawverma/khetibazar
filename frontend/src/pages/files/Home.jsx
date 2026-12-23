@@ -960,7 +960,6 @@ function Home() {
                         { icon: '📋', label: lang === 'hi' ? 'मेरी पोस्ट' : 'My Posts', action: () => setShowProfile(true) },
                         { icon: '♡', label: lang === 'hi' ? 'सेव की हुई पोस्ट' : 'Saved Posts', action: () => setShowProfile(true) },
                         { icon: '✨', label: lang === 'hi' ? 'मेरे विज्ञापन' : 'My Ads', action: () => notify(lang === 'hi' ? 'मेरे विज्ञापन' : 'My Ads') },
-                        { icon: '👛', label: lang === 'hi' ? 'वॉलेट' : 'Wallet', action: () => notify(lang === 'hi' ? 'वॉलेट' : 'Wallet') },
                         { icon: '🔔', label: lang === 'hi' ? 'सूचनाएं' : 'Notifications', action: () => notify(lang === 'hi' ? 'कोई नई सूचना नहीं' : 'No new notifications') },
                         { icon: '❓', label: lang === 'hi' ? 'मदद' : 'Help', action: () => notify(lang === 'hi' ? 'मदद केंद्र' : 'Help Center') },
                         {

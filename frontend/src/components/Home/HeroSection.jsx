@@ -204,7 +204,6 @@ export default function HeroSection({
                         { icon: '📋', label: lang === 'hi' ? 'मेरी पोस्ट' : 'My Posts', action: () => setShowProfile(true) },
                         { icon: '♡', label: lang === 'hi' ? 'सेव की हुई पोस्ट' : 'Saved Posts', action: () => setShowProfile(true) },
                         { icon: '✨', label: lang === 'hi' ? 'मेरे विज्ञापन' : 'My Ads', action: () => setShowProfile(true) },
-                        { icon: '👛', label: lang === 'hi' ? 'वॉलेट' : 'Wallet', action: () => setShowProfile(true) },
                         { icon: '🔔', label: lang === 'hi' ? 'सूचनाएं' : 'Notifications', action: () => setShowProfile(true) },
                         { icon: '❓', label: lang === 'hi' ? 'मदद' : 'Help', action: () => setShowProfile(true) },
                         {

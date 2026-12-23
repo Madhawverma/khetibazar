@@ -177,7 +177,6 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
               { id: 'posts', icon: '📋', label: isHi ? 'मेरी पोस्ट' : 'My Posts' },
               { id: 'saved', icon: '♡', label: isHi ? 'सेव की हुई पोस्ट' : 'Saved Posts' },
               { id: 'ads', icon: '✨', label: isHi ? 'मेरे विज्ञापन' : 'My Ads' },
-              { id: 'wallet', icon: '👛', label: isHi ? 'वॉलेट' : 'Wallet', badge: isHi ? `${profile.points} पॉइंट` : `${profile.points} pts` },
               { id: 'notifications', icon: '🔔', label: isHi ? 'सूचनाएं' : 'Notifications' },
             ].map((item) => (
               <button key={item.id} type="button" onClick={() => setActive(item.id)} style={navItemStyle(item.id)}>
@@ -323,16 +322,6 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
             </div>
           )}
 
-          {active === 'wallet' && (
-            <div>
-              <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'वॉलेट' : 'Wallet'}</h2>
-              <div style={{ background: '#eaf5e9', border: '1px solid #cbe4c9', borderRadius: 16, padding: 24, textAlign: 'center' }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#2f5d34' }}>{isHi ? 'उपलब्ध बैलेंस' : 'Available Balance'}</div>
-                <div style={{ fontSize: 36, fontWeight: 900, color: '#087d28', marginTop: 6 }}>{profile.points} {isHi ? 'पॉइंट' : 'Points'}</div>
-              </div>
-            </div>
-          )}
-
           {active === 'language' && (
             <div>
               <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'भाषा चुनें' : 'Select Language'}</h2>
@@ -394,7 +383,6 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                 {[
                   { title: isHi ? 'आपकी पोस्ट मंजूर हुई' : 'Your post is live', desc: isHi ? 'शरबती गेहूं (ग्रेड A) अब सभी को दिख रही है।' : 'Sharbati Wheat (Grade A) is now visible to buyers.', time: isHi ? '2 घंटे पहले' : '2h ago' },
                   { title: isHi ? 'नया मंडी भाव अलर्ट' : 'New Mandi Rate Alert', desc: isHi ? 'इंदौर मंडी में गेहूं +2.4% बढ़ा है।' : 'Wheat rose +2.4% in Indore mandi today.', time: isHi ? 'आज सुबह' : 'Today' },
-                  { title: isHi ? 'वॉलेट बोनस मिला' : 'Wallet Bonus Added', desc: isHi ? 'आपने 50 पॉइंट कमाए हैं।' : 'You earned 50 reward points.', time: isHi ? 'कल' : 'Yesterday' },
                 ].map((n) => (
                   <div key={n.title} style={{ padding: '12px 16px', borderRadius: 12, border: '1px solid #ebe3da', background: '#faf8f5', display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
                     <div>
