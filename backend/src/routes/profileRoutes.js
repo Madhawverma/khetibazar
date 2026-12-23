@@ -30,7 +30,7 @@ router.get('/', async (req, res) => {
 });
 
 router.put('/', async (req, res) => {
-  const { phone, name, email, location, pincode, language } = req.body || {};
+  const { phone, name, email, location, pincode, language, privacySettings } = req.body || {};
   const cleanPhone = String(phone || '').replace(/\D/g, '');
   if (!cleanPhone) {
     return res.status(400).json({ success: false, message: 'Phone number is required' });
@@ -52,6 +52,13 @@ router.put('/', async (req, res) => {
       if (location !== undefined) updates.location = String(location).trim();
       if (pincode !== undefined) updates.pincode = String(pincode).trim();
       if (language !== undefined) updates.language = String(language).trim();
+      if (privacySettings && typeof privacySettings === 'object') {
+        updates.privacySettings = {
+          showPhone: Boolean(privacySettings.showPhone),
+          allowWhatsapp: Boolean(privacySettings.allowWhatsapp),
+          mandiAlerts: Boolean(privacySettings.mandiAlerts),
+        };
+      }
 
       const user = await User.findOneAndUpdate(
         { phone: cleanPhone },

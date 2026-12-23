@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema(
     location: { type: String, default: 'इंदौर, मध्य प्रदेश' },
     pincode: { type: String, default: '' },
     language: { type: String, default: 'hi' },
+    privacySettings: {
+      showPhone: { type: Boolean, default: true },
+      allowWhatsapp: { type: Boolean, default: true },
+      mandiAlerts: { type: Boolean, default: true },
+    },
     walletPoints: { type: Number, default: 50 },
     verified: { type: Boolean, default: true },
   },

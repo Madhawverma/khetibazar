@@ -30,6 +30,17 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
   const [myPosts] = useState(() => getStoredList('kb_my_posts'));
   const [savedPosts] = useState(() => getStoredList('kb_saved_posts'));
   const [blockedUsers, setBlockedUsers] = useState(() => getStoredList('kb_blocked_users'));
+  const [privacySettings, setPrivacySettings] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('kb_privacy_settings') || 'null') || {
+        showPhone: true,
+        allowWhatsapp: true,
+        mandiAlerts: true,
+      };
+    } catch {
+      return { showPhone: true, allowWhatsapp: true, mandiAlerts: true };
+    }
+  });
   const [profile, setProfile] = useState(() => {
     try {
       const saved = localStorage.getItem('kb_profile');
@@ -456,13 +467,30 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
               <h2 style={{ margin: '0 0 14px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'गोपनीयता और विज्ञापन' : 'Privacy & Ads'}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {[
-                  { label: isHi ? 'खरीदारों को फ़ोन नंबर दिखाएं' : 'Show phone number to buyers', checked: true },
-                  { label: isHi ? 'WhatsApp संपर्क की अनुमति दें' : 'Allow WhatsApp contact', checked: true },
-                  { label: isHi ? 'मंडी भाव व ऑफ़र अलर्ट' : 'Mandi rate & offer alerts', checked: true },
+                  { key: 'showPhone', label: isHi ? 'खरीदारों को फ़ोन नंबर दिखाएं' : 'Show phone number to buyers' },
+                  { key: 'allowWhatsapp', label: isHi ? 'WhatsApp संपर्क की अनुमति दें' : 'Allow WhatsApp contact' },
+                  { key: 'mandiAlerts', label: isHi ? 'मंडी भाव व ऑफ़र अलर्ट' : 'Mandi rate & offer alerts' },
                 ].map((item) => (
-                  <label key={item.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderRadius: 12, border: '1px solid #ebe3da', background: '#faf8f5', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}>
+                  <label key={item.key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderRadius: 12, border: '1px solid #ebe3da', background: '#faf8f5', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}>
                     <span>{item.label}</span>
-                    <input type="checkbox" defaultChecked={item.checked} onChange={() => notify(isHi ? 'सेटिंग अपडेट हुई' : 'Setting updated')} style={{ width: 18, height: 18, accentColor: '#087d28' }} />
+                    <input
+                      type="checkbox"
+                      checked={Boolean(privacySettings[item.key])}
+                      onChange={(e) => {
+                        const updated = { ...privacySettings, [item.key]: e.target.checked };
+                        setPrivacySettings(updated);
+                        localStorage.setItem('kb_privacy_settings', JSON.stringify(updated));
+                        if (profile?.phone) {
+                          fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ phone: profile.phone, privacySettings: updated }),
+                          }).catch(() => {});
+                        }
+                        notify(isHi ? 'गोपनीयता सेटिंग सेव हो गई' : 'Privacy setting saved');
+                      }}
+                      style={{ width: 18, height: 18, accentColor: '#087d28' }}
+                    />
                   </label>
                 ))}
               </div>
