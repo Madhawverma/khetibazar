@@ -319,7 +319,6 @@ export default function LoginPage({ onBack, onSuccess }) {
                       body: JSON.stringify({ phone: userObj.phone || userObj.email, name: userObj.name, email: userObj.email }),
                     }).catch(() => {});
                     onLoginSuccess?.(userObj);
-                    setSuccessOpen(true);
                   } catch {
                     showToast('Google लॉगिन में समस्या आई');
                   }
