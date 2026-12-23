@@ -716,6 +716,35 @@ function Home() {
       .catch(() => {});
   }, []);
 
+  // Sync URL pathname with active view & handle browser Back/Forward
+  useEffect(() => {
+    let targetPath = '/';
+    if (showCreatePost) targetPath = '/create-post';
+    else if (showProfile) targetPath = '/profile';
+    else if (showAbout) targetPath = '/about';
+    else if (selectedListing) targetPath = `/product/${encodeURIComponent(selectedListing.id || 'item')}`;
+    else if (activeCategory) targetPath = `/category/${encodeURIComponent(activeCategory.id || activeCategory.title || 'all')}`;
+
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+  }, [showCreatePost, showProfile, showAbout, activeCategory, selectedListing]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const p = window.location.pathname;
+      if (p === '/' || p === '') {
+        setShowCreatePost(false);
+        setShowProfile(false);
+        setShowAbout(false);
+        setActiveCategory(null);
+        setSelectedListing(null);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   useEffect(() => {
     const el = catGridRef.current;
     if (!el) return;
