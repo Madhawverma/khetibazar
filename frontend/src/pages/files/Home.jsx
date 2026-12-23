@@ -695,7 +695,7 @@ function Home() {
     fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/market/categories`)
       .then((r) => r.json())
       .then((res) => {
-        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+        if (res?.success && Array.isArray(res.data) && res.data.length > 0 && res.data[0]?.title) {
           setCategories(res.data);
         }
       })
