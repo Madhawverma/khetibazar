@@ -268,12 +268,25 @@ export default function ProductDetailPage({ product, categoryTitle, onBack, lang
                 </span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 13, fontWeight: 700, color: '#3b573e' }}>{minOrder}</span>
+                <span style={{ fontSize: 13, fontWeight: 700, color: '#3b573e' }}>{isHi ? `न्यूनतम: ${minOrder}` : `Min: ${minOrder}`}</span>
                 <strong style={{ fontSize: 26, fontWeight: 900, color: '#075b20' }}>
                   {priceText}{' '}
                   <span style={{ fontSize: 13, fontWeight: 600, color: '#445e47' }}>{unitText}</span>
                 </strong>
               </div>
+              {Array.isArray(product.priceTiers) && product.priceTiers.length > 0 && (
+                <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #d5e0d4', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <div style={{ fontSize: 12, fontWeight: 800, color: '#2f5d34' }}>
+                    {isHi ? 'मात्रा के अनुसार भाव:' : 'Quantity-wise Pricing:'}
+                  </div>
+                  {product.priceTiers.slice(0, 3).map((tier, idx) => (
+                    <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, background: '#f5faf4', padding: '6px 10px', borderRadius: 8 }}>
+                      <span style={{ fontWeight: 700, color: '#1b241c' }}>{tier.qty || tier.quantity}</span>
+                      <strong style={{ color: '#087d28' }}>₹{tier.price}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Seller Card */}
