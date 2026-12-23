@@ -1182,7 +1182,7 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                       localStorage.setItem('kb_my_posts', JSON.stringify([newPost, ...prev]));
                       localStorage.removeItem('kb_post_draft');
                     } catch {}
-                    fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/posts`, {
+                    fetch(`${(import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '')}/api/posts`, {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify(newPost),

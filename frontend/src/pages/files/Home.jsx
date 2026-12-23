@@ -679,7 +679,7 @@ function Home() {
     setLang(next);
     localStorage.setItem('kb_lang', next);
     if (currentUser?.phone) {
-      fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile`, {
+      fetch(`${(import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '')}/api/profile`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: currentUser.phone, language: next }),
@@ -700,7 +700,7 @@ function Home() {
   const catGridRef = useRef(null);
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/market/categories`)
+    fetch(`${(import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '')}/api/market/categories`)
       .then((r) => r.json())
       .then((res) => {
         if (res?.success && Array.isArray(res.data) && res.data.length > 0 && res.data[0]?.title) {
@@ -714,7 +714,7 @@ function Home() {
       const p = JSON.parse(localStorage.getItem('kb_profile') || '{}');
       userLoc = p.location || '';
     } catch {}
-    fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/market/mandi-rates?location=${encodeURIComponent(userLoc)}`)
+    fetch(`${(import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '')}/api/market/mandi-rates?location=${encodeURIComponent(userLoc)}`)
       .then((r) => r.json())
       .then((res) => {
         if (res?.success && Array.isArray(res.data) && res.data.length > 0) {

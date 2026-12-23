@@ -407,7 +407,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                       onLangChange?.(l.code);
                       localStorage.setItem('kb_lang', l.code);
                       if (profile?.phone) {
-                        fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile`, {
+                        fetch(`${(import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '')}/api/profile`, {
                           method: 'PUT',
                           headers: { 'Content-Type': 'application/json' },
                           body: JSON.stringify({ phone: profile.phone, language: l.code }),
@@ -542,7 +542,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                         setPrivacySettings(updated);
                         localStorage.setItem('kb_privacy_settings', JSON.stringify(updated));
                         if (profile?.phone) {
-                          fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile`, {
+                          fetch(`${(import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '')}/api/profile`, {
                             method: 'PUT',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({ phone: profile.phone, privacySettings: updated }),
@@ -680,7 +680,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                         }
                         const finalReason = deleteReason === 'OTHER' ? deleteOtherReason.trim() : deleteReason;
                         try {
-                          await fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile/delete-request`, {
+                          await fetch(`${(import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '')}/api/profile/delete-request`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({ phone: profile.phone, reason: finalReason, password: deletePassword }),
