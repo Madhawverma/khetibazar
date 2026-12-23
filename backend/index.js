@@ -33,4 +33,10 @@ app.use((_req, res) => {
 
 app.listen(PORT, () => {
   console.log(`KhetiBazar backend running on http://localhost:${PORT}`);
+  const selfUrl = process.env.RENDER_EXTERNAL_URL || 'https://khetibazar.onrender.com';
+  if (process.env.RENDER || process.env.NODE_ENV === 'production') {
+    setInterval(() => {
+      fetch(`${selfUrl}/api/market/categories`).catch(() => {});
+    }, 14 * 60 * 1000);
+  }
 });
