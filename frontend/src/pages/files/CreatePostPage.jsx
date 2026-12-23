@@ -43,6 +43,24 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
   const [titleHi, setTitleHi] = useState('');
   const [descHi, setDescHi] = useState('');
 
+  // Auto-save & restore draft in localStorage
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('kb_post_draft') || 'null');
+      if (saved) {
+        if (saved.category) setCategory(saved.category);
+        if (saved.title) setTitle(saved.title);
+        if (saved.description) setDescription(saved.description);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('kb_post_draft', JSON.stringify({ category, title, description }));
+    } catch {}
+  }, [category, title, description]);
+
   useEffect(() => {
     if (!/[a-zA-Z]/.test(title)) { setTitleHi(''); return; }
     const timer = setTimeout(() => {
