@@ -304,9 +304,20 @@ export default function LoginPage({ onBack, onSuccess }) {
                       name: info.name || 'Kisan',
                       email: info.email || '',
                       picture: info.picture || '',
+                      phone: info.sub ? `g-${info.sub.slice(-10)}` : '',
                       initials: (info.name || 'KB').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
                     };
                     localStorage.setItem('kb_user', JSON.stringify(userObj));
+                    try {
+                      const prevProfile = JSON.parse(localStorage.getItem('kb_profile') || '{}');
+                      localStorage.setItem('kb_profile', JSON.stringify({ ...prevProfile, ...userObj }));
+                    } catch {}
+                    const apiBase = (import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com').replace(/\/api\/?$/, '');
+                    fetch(`${apiBase}/api/profile`, {
+                      method: 'PUT',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ phone: userObj.phone || userObj.email, name: userObj.name, email: userObj.email }),
+                    }).catch(() => {});
                     onLoginSuccess?.(userObj);
                     setSuccessOpen(true);
                   } catch {
