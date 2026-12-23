@@ -1163,7 +1163,32 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
               ) : (
                 <button
                   type="button"
-                  onClick={() => setSubmitted(true)}
+                  onClick={() => {
+                    const newPost = {
+                      id: `KB-${Date.now().toString().slice(-6)}`,
+                      title: title || subcategory || category,
+                      category,
+                      subcategory,
+                      postType,
+                      description,
+                      price: price || rentRate || '',
+                      location: city || '',
+                      image: photoPreview || '',
+                      createdAt: new Date().toLocaleDateString(),
+                      status: 'live',
+                    };
+                    try {
+                      const prev = JSON.parse(localStorage.getItem('kb_my_posts') || '[]');
+                      localStorage.setItem('kb_my_posts', JSON.stringify([newPost, ...prev]));
+                      localStorage.removeItem('kb_post_draft');
+                    } catch {}
+                    fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/posts`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(newPost),
+                    }).catch(() => {});
+                    setSubmitted(true);
+                  }}
                   style={{
                     padding: '10px 24px',
                     borderRadius: 10,
