@@ -787,8 +787,6 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                   </div>
                 )}
               </div>
-                <a href="mailto:support@khetibazar.in" style={{ background: '#eaf5e9', color: '#087d28', padding: '10px 18px', borderRadius: 10, textDecoration: 'none', fontWeight: 800, fontSize: 13.5 }}>✉️ support@khetibazar.in</a>
-              </div>
             </div>
           )}
         </section>
