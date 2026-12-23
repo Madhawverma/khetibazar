@@ -1295,6 +1295,13 @@ function Home() {
             <h2>{t.rentalTitle}</h2>
             <p>{t.rentalDesc}</p>
           </div>
+          <button
+            type="button"
+            className="kb-link-btn"
+            onClick={() => setActiveCategory({ id: 'machinery', title: lang === 'hi' ? 'कृषि मशीनरी व उपकरण (किराए पर)' : 'Farm Machinery (For Rent)', filterMode: 'rent' })}
+          >
+            {t.viewAll} →
+          </button>
         </div>
         <div className="kb-rental-grid">
           {RENTALS.map((r) => (
