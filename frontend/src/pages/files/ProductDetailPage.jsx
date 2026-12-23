@@ -383,6 +383,16 @@ export default function ProductDetailPage({ product, categoryTitle, onBack, lang
                       ? [{ id: postId, title, price: `${priceText} ${unitText}`.trim(), location, image: product.image }, ...list.filter((p) => p.id !== postId)]
                       : list.filter((p) => p.id !== postId);
                     localStorage.setItem('kb_saved_posts', JSON.stringify(updated));
+                    if (next) {
+                      const notifs = JSON.parse(localStorage.getItem('kb_notifications') || '[]');
+                      notifs.unshift({
+                        id: String(Date.now()),
+                        title: isHi ? '♥ पोस्ट सेव की गई' : '♥ Post Saved',
+                        desc: isHi ? `आपने "${title}" को सेव किया।` : `You saved "${title}".`,
+                        time: isHi ? 'अभी-अभी' : 'Just now',
+                      });
+                      localStorage.setItem('kb_notifications', JSON.stringify(notifs.slice(0, 50)));
+                    }
                   } catch {}
                   showToast(
                     next
