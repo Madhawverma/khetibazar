@@ -1131,16 +1131,8 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                       }
                     }
                     if (step === 3) {
-                      if (!price?.trim() && !rentRate?.trim()) {
-                        alert('कृपया कीमत या किराया दर्ज करें');
-                        return;
-                      }
                       if (!location?.trim()) {
                         alert('कृपया स्थान (शहर / राज्य) दर्ज करें');
-                        return;
-                      }
-                      if (!phone?.trim() || phone.replace(/\D/g, '').length < 10) {
-                        alert('कृपया सही 10 अंकों का फ़ोन नंबर दर्ज करें');
                         return;
                       }
                     }
