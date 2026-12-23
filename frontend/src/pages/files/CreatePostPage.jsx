@@ -40,6 +40,30 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
   const [variety, setVariety] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [titleHi, setTitleHi] = useState('');
+  const [descHi, setDescHi] = useState('');
+
+  useEffect(() => {
+    if (!/[a-zA-Z]/.test(title)) { setTitleHi(''); return; }
+    const timer = setTimeout(() => {
+      fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=${encodeURIComponent(title)}`)
+        .then((r) => r.json())
+        .then((d) => setTitleHi(Array.isArray(d?.[0]) ? d[0].map((x) => x[0]).join('') : ''))
+        .catch(() => {});
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [title]);
+
+  useEffect(() => {
+    if (!/[a-zA-Z]/.test(description)) { setDescHi(''); return; }
+    const timer = setTimeout(() => {
+      fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=${encodeURIComponent(description)}`)
+        .then((r) => r.json())
+        .then((d) => setDescHi(Array.isArray(d?.[0]) ? d[0].map((x) => x[0]).join('') : ''))
+        .catch(() => {});
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [description]);
   const [contactWho, setContactWho] = useState('मुझसे');
   const [callTime, setCallTime] = useState('कभी भी');
   const [negotiable, setNegotiable] = useState(true);
@@ -682,6 +706,16 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                   <div style={{ textAlign: 'right', fontSize: 11.5, color: '#647467', marginTop: 4 }}>
                     {title.length}/80
                   </div>
+                  {/[a-zA-Z]/.test(title) && (
+                    <div style={{ marginTop: 6, fontSize: 12.5, color: '#087d28', background: '#eaf5e9', padding: '6px 10px', borderRadius: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                      <span>हिंदी: <strong>{titleHi || '...'}</strong></span>
+                      {titleHi && (
+                        <button type="button" onClick={() => setTitle(titleHi)} style={{ background: '#087d28', color: '#fff', border: 'none', borderRadius: 6, padding: '3px 8px', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
+                          उपयोग करें
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -699,6 +733,16 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                   <div style={{ textAlign: 'right', fontSize: 11.5, color: '#647467', marginTop: 4 }}>
                     {description.length}/1000
                   </div>
+                  {/[a-zA-Z]/.test(description) && (
+                    <div style={{ marginTop: 6, fontSize: 12.5, color: '#087d28', background: '#eaf5e9', padding: '6px 10px', borderRadius: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                      <span>हिंदी: <strong>{descHi || '...'}</strong></span>
+                      {descHi && (
+                        <button type="button" onClick={() => setDescription(descHi)} style={{ background: '#087d28', color: '#fff', border: 'none', borderRadius: 6, padding: '3px 8px', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
+                          उपयोग करें
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div>
