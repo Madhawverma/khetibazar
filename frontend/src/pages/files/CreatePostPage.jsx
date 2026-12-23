@@ -167,8 +167,9 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
           c.title.includes('ज़मीन')
       )
       : categories;
-  const activeCatObj =
-    visibleCategories.find((c) => c.title === category) || visibleCategories[0];
+  const activeCatObj = category
+    ? visibleCategories.find((c) => c.title === category) || null
+    : null;
 
   const handlePhotoChange = (e) => {
     const file = e.target.files?.[0];
