@@ -41,6 +41,11 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
       return { showPhone: true, allowWhatsapp: true, mandiAlerts: true };
     }
   });
+  const [tickets, setTickets] = useState(() => getStoredList('kb_support_tickets'));
+  const [ticketSubject, setTicketSubject] = useState('');
+  const [ticketMsg, setTicketMsg] = useState('');
+  const [activeTicketId, setActiveTicketId] = useState(null);
+  const [chatReply, setChatReply] = useState('');
   const [profile, setProfile] = useState(() => {
     try {
       const saved = localStorage.getItem('kb_profile');
@@ -511,8 +516,118 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                   </div>
                 ))}
               </div>
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
                 <a href="tel:+919307679353" style={{ background: '#087d28', color: '#fff', padding: '10px 18px', borderRadius: 10, textDecoration: 'none', fontWeight: 800, fontSize: 13.5 }}>📞 +91 93076 79353</a>
+                <a href="mailto:support@khetibazar.in" style={{ background: '#f5efe6', color: '#1b241c', padding: '10px 18px', borderRadius: 10, textDecoration: 'none', fontWeight: 800, fontSize: 13.5, border: '1px solid #d9d0c6' }}>✉️ support@khetibazar.in</a>
+              </div>
+
+              {/* Ticket Raise & Support Chat */}
+              <div style={{ borderTop: '1px solid #ebe3da', paddingTop: 18 }}>
+                <h3 style={{ margin: '0 0 12px', fontSize: 16.5, fontWeight: 900 }}>
+                  🎫 {isHi ? 'सपोर्ट टिकट और चैट' : 'Support Ticket & Chat'}
+                </h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, background: '#faf8f5', padding: 14, borderRadius: 12, border: '1px solid #ebe3da', marginBottom: 16 }}>
+                  <input
+                    type="text"
+                    value={ticketSubject}
+                    onChange={(e) => setTicketSubject(e.target.value)}
+                    placeholder={isHi ? 'समस्या का विषय लिखें...' : 'Enter ticket subject...'}
+                    style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #d9d0c6', fontSize: 13.5, fontFamily: 'inherit' }}
+                  />
+                  <textarea
+                    rows={2}
+                    value={ticketMsg}
+                    onChange={(e) => setTicketMsg(e.target.value)}
+                    placeholder={isHi ? 'अपनी समस्या विस्तार से लिखें...' : 'Describe your issue...'}
+                    style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #d9d0c6', fontSize: 13.5, fontFamily: 'inherit', resize: 'vertical' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!ticketSubject.trim() || !ticketMsg.trim()) return;
+                      const newTicket = {
+                        id: `TKT-${Date.now().toString().slice(-5)}`,
+                        subject: ticketSubject.trim(),
+                        status: isHi ? 'एडमिन समीक्षा में' : 'Pending Admin',
+                        createdAt: new Date().toLocaleDateString(),
+                        messages: [
+                          { sender: 'user', text: ticketMsg.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
+                        ],
+                      };
+                      const updated = [newTicket, ...tickets];
+                      setTickets(updated);
+                      localStorage.setItem('kb_support_tickets', JSON.stringify(updated));
+                      setTicketSubject('');
+                      setTicketMsg('');
+                      setActiveTicketId(newTicket.id);
+                      notify(isHi ? `टिकट ${newTicket.id} दर्ज हो गया` : `Ticket ${newTicket.id} raised`);
+                    }}
+                    style={{ alignSelf: 'flex-start', background: '#087d28', color: '#fff', border: 'none', padding: '9px 18px', borderRadius: 10, fontWeight: 800, fontSize: 13.5, cursor: 'pointer', fontFamily: 'inherit' }}
+                  >
+                    {isHi ? '+ नया टिकट बनाएं' : '+ Raise Ticket'}
+                  </button>
+                </div>
+
+                {tickets.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {tickets.map((t) => (
+                      <div key={t.id} style={{ border: '1px solid #ebe3da', borderRadius: 12, padding: 14, background: '#ffffff' }}>
+                        <div
+                          onClick={() => setActiveTicketId(activeTicketId === t.id ? null : t.id)}
+                          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', gap: 8, flexWrap: 'wrap' }}
+                        >
+                          <div>
+                            <strong style={{ fontSize: 14 }}>{t.id}: {t.subject}</strong>
+                            <div style={{ fontSize: 12, color: '#6b6055' }}>{t.createdAt}</div>
+                          </div>
+                          <span style={{ fontSize: 12, fontWeight: 800, padding: '4px 10px', borderRadius: 999, background: '#eaf5e9', color: '#087d28' }}>
+                            {t.status}
+                          </span>
+                        </div>
+
+                        {activeTicketId === t.id && (
+                          <div style={{ marginTop: 12, borderTop: '1px solid #efe7de', paddingTop: 10 }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 180, overflowY: 'auto', marginBottom: 10 }}>
+                              {(t.messages || []).map((m, idx) => (
+                                <div key={idx} style={{ alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start', background: m.sender === 'user' ? '#eaf5e9' : '#f5efe6', padding: '8px 12px', borderRadius: 10, maxWidth: '80%', fontSize: 13 }}>
+                                  <div>{m.text}</div>
+                                  <div style={{ fontSize: 10.5, color: '#6b6055', marginTop: 2, textAlign: 'right' }}>{m.time}</div>
+                                </div>
+                              ))}
+                            </div>
+                            <div style={{ display: 'flex', gap: 8 }}>
+                              <input
+                                type="text"
+                                value={chatReply}
+                                onChange={(e) => setChatReply(e.target.value)}
+                                placeholder={isHi ? 'संदेश लिखें...' : 'Type a message...'}
+                                style={{ flex: 1, padding: '8px 12px', borderRadius: 10, border: '1px solid #d9d0c6', fontSize: 13, fontFamily: 'inherit' }}
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (!chatReply.trim()) return;
+                                  const updated = tickets.map((item) =>
+                                    item.id === t.id
+                                      ? { ...item, messages: [...(item.messages || []), { sender: 'user', text: chatReply.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }] }
+                                      : item
+                                  );
+                                  setTickets(updated);
+                                  localStorage.setItem('kb_support_tickets', JSON.stringify(updated));
+                                  setChatReply('');
+                                }}
+                                style={{ background: '#087d28', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: 10, fontWeight: 800, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
+                              >
+                                {isHi ? 'भेजें' : 'Send'}
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
                 <a href="mailto:support@khetibazar.in" style={{ background: '#eaf5e9', color: '#087d28', padding: '10px 18px', borderRadius: 10, textDecoration: 'none', fontWeight: 800, fontSize: 13.5 }}>✉️ support@khetibazar.in</a>
               </div>
             </div>
