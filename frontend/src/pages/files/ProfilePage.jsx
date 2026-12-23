@@ -197,6 +197,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
             </div>
             {[
               { id: 'posts', icon: '📋', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).myPosts },
+              { id: 'drafts', icon: '📝', label: isHi ? 'ड्राफ़्ट पोस्ट' : 'Draft Posts' },
               { id: 'saved', icon: '♡', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).savedPosts },
               { id: 'ads', icon: '✨', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).myAds },
               { id: 'notifications', icon: '🔔', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).notifications },
