@@ -141,6 +141,13 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
   const [activeCatTitle, setActiveCatTitle] = useState(categoryTitle);
 
   useEffect(() => {
+    if (selectedProduct) {
+      const target = `/product/${encodeURIComponent(selectedProduct.id || selectedProduct.name || 'item')}`;
+      if (window.location.pathname !== target) {
+        window.history.pushState({}, '', target);
+      }
+      return;
+    }
     if (activeCatTitle) {
       const target = activeSubcat
         ? `/category/${encodeURIComponent(activeCatTitle)}/${encodeURIComponent(activeSubcat)}`
@@ -149,7 +156,7 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
         window.history.pushState({}, '', target);
       }
     }
-  }, [activeCatTitle, activeSubcat]);
+  }, [activeCatTitle, activeSubcat, selectedProduct]);
   const [activeSubcat, setActiveSubcat] = useState(subcategoryTitle);
   const [activeType, setActiveType] = useState('');
   const [priceRange, setPriceRange] = useState('all');
