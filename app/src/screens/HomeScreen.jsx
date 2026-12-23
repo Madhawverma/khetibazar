@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,7 @@ import {
   StatusBar,
   Platform,
   Dimensions,
+  BackHandler,
 } from 'react-native';
 import { CATEGORIES, FEED_POSTS } from '../data/homeData';
 import BottomTabBar from '../components/BottomTabBar';
@@ -53,6 +54,17 @@ export default function HomeScreen({ user, onLogout }) {
   const [bannerIdx, setBannerIdx] = useState(0);
   const [liked, setLiked] = useState({});
   const [feedPosts, setFeedPosts] = useState(FEED_POSTS);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (activeTab !== 'home') {
+        setActiveTab('home');
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [activeTab]);
 
   const posts = (feedTab === 'trending' ? feedPosts.filter((p) => p.trending) : feedPosts).filter(
     (p) => !search.trim() || `${p.author} ${p.text} ${p.location}`.toLowerCase().includes(search.toLowerCase())
