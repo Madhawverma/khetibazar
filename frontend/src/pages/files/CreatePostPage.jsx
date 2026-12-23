@@ -209,10 +209,10 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
             ✓
           </div>
           <h2 style={{ fontSize: 24, fontWeight: 900, color: '#0e3814', marginBottom: 8 }}>
-            धन्यवाद! आपकी पोस्ट जांच के लिए भेज दी गई है
+            बधाई हो! आपकी पोस्ट लाइव हो गई है
           </h2>
           <p style={{ fontSize: 13.5, color: '#4b5e4e', lineHeight: 1.5, marginBottom: 18 }}>
-            हमारी टीम हर पोस्ट की जांच करती है, ताकि खरीदार और विक्रेता भरोसे से सौदा कर सकें।
+            आपकी पोस्ट अब सभी खरीदारों और किसानों को तुरंत दिख रही है।
           </p>
 
           <div
@@ -226,23 +226,16 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
               boxShadow: '0 8px 24px rgba(15,45,20,0.05)',
             }}
           >
-            <div style={{ fontSize: 13.5, fontWeight: 800, marginBottom: 14 }}>जांच की स्थिति</div>
+            <div style={{ fontSize: 13.5, fontWeight: 800, marginBottom: 14 }}>पोस्ट की स्थिति</div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14, paddingBottom: 14, borderBottom: '1px solid #e4eae2' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                 <span style={{ width: 22, height: 22, borderRadius: 999, background: '#087d28', color: '#fff', fontSize: 12, fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>✓</span>
                 <div>
-                  <strong style={{ fontSize: 13.5 }}>भेज दी गई</strong>
-                  <div style={{ fontSize: 12, color: '#647467' }}>आज</div>
+                  <strong style={{ fontSize: 13.5 }}>लाइव हो गई है</strong>
+                  <div style={{ fontSize: 12, color: '#647467' }}>अब सभी को दिख रही है</div>
                 </div>
               </div>
-
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                  <span style={{ width: 22, height: 22, borderRadius: 999, border: '2px solid #d97706', background: '#fef3c7', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }} />
-                  <div>
-                    <strong style={{ fontSize: 13.5 }}>जांच चल रही है</strong>
-                    <div style={{ fontSize: 12, color: '#647467' }}>आमतौर पर 1–2 दिन लगते हैं।</div>
                   </div>
                 </div>
                 <span style={{ background: '#fef3c7', color: '#92400e', fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 6 }}>अभी</span>
