@@ -2,7 +2,15 @@ import { useState } from 'react';
 import Footer from './Footer.jsx';
 
 export default function ProductDetailPage({ product, categoryTitle, onBack, lang = 'hi' }) {
-  const [saved, setSaved] = useState(false);
+  const postId = product?.id || product?.title || product?.name || '';
+  const [saved, setSaved] = useState(() => {
+    try {
+      const list = JSON.parse(localStorage.getItem('kb_saved_posts') || '[]');
+      return list.some((p) => p.id === postId);
+    } catch {
+      return false;
+    }
+  });
   const [fullScreen, setFullScreen] = useState(false);
   const [toast, setToast] = useState('');
 
@@ -367,10 +375,18 @@ export default function ProductDetailPage({ product, categoryTitle, onBack, lang
               <button
                 type="button"
                 onClick={() => {
-                  setSaved((s) => !s);
+                  const next = !saved;
+                  setSaved(next);
+                  try {
+                    const list = JSON.parse(localStorage.getItem('kb_saved_posts') || '[]');
+                    const updated = next
+                      ? [{ id: postId, title, price: `${priceText} ${unitText}`.trim(), location, image: product.image }, ...list.filter((p) => p.id !== postId)]
+                      : list.filter((p) => p.id !== postId);
+                    localStorage.setItem('kb_saved_posts', JSON.stringify(updated));
+                  } catch {}
                   showToast(
-                    !saved
-                      ? isHi ? 'पोस्ट सेव हो गई!' : 'Post saved!'
+                    next
+                      ? isHi ? 'पोस्ट सेव हो गई! प्रोफ़ाइल में देखें।' : 'Post saved! View in Profile.'
                       : isHi ? 'सेव से हटा दिया गया' : 'Removed from saved'
                   );
                 }}

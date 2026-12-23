@@ -637,46 +637,8 @@ const STATS_BY_LANG = {
 };
 
 const TESTIMONIALS_BY_LANG = {
-  hi: [
-    {
-      name: 'महेश नागर',
-      district: 'सीहोर, मध्य प्रदेश',
-      quote: 'खेती बाज़ार से मुझे अपने गेहूं का सीधा खरीदार मिला और मंडी से ₹180 प्रति क्विंटल ज़्यादा दाम मिला।',
-      image: heroFarmer,
-    },
-    {
-      name: 'हरप्रीत सिंह',
-      district: 'लुधियाना, पंजाब',
-      quote: 'हार्वेस्टर किराए पर देना बहुत आसान हो गया। सीज़न में मेरी कमाई दोगुनी हो गई।',
-      image: empoweringFarmers,
-    },
-    {
-      name: 'सुरेश देशमुख',
-      district: 'नासिक, महाराष्ट्र',
-      quote: 'सत्यापित खरीदार होने से भुगतान सुरक्षित रहता है और सीधे फ़ोन पर सौदा पक्का हो जाता है।',
-      image: heroFarmer,
-    },
-  ],
-  en: [
-    {
-      name: 'Mahesh Nagar',
-      district: 'Sehore, Madhya Pradesh',
-      quote: 'Kheti Bazar helped me find a direct buyer for my wheat and earn ₹180 more per quintal than mandi rates.',
-      image: heroFarmer,
-    },
-    {
-      name: 'Harpreet Singh',
-      district: 'Ludhiana, Punjab',
-      quote: 'Renting out my harvester became super easy. My seasonal income doubled.',
-      image: empoweringFarmers,
-    },
-    {
-      name: 'Suresh Deshmukh',
-      district: 'Nashik, Maharashtra',
-      quote: 'Verified buyers keep payments safe and deals are finalized directly over phone.',
-      image: heroFarmer,
-    },
-  ],
+  hi: [],
+  en: [],
 };
 
 function KhetiLogo({ size = 40 }) {

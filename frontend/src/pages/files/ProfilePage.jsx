@@ -14,19 +14,20 @@ const DEFAULT_USER = {
   points: 50,
 };
 
-const MY_POSTS = [
-  { id: 1, title: 'शरबती गेहूं (ग्रेड A)', price: '₹2,450 / क्विंटल', status: 'सक्रिय', views: 124 },
-  { id: 2, title: 'महिंद्रा 575 DI ट्रैक्टर', price: '₹800 / घंटा', status: 'किराए पर', views: 89 },
-];
-
-const SAVED_POSTS = [
-  { id: 101, title: 'ताज़े टमाटर (थोक)', price: '₹1,800 / क्विंटल', location: 'नासिक, महाराष्ट्र' },
-  { id: 102, title: 'जैविक कम्पोस्ट पैक (50kg)', price: '₹620 / बोरी', location: 'इंदौर, मध्य प्रदेश' },
-];
+const getStoredList = (key) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+};
 
 export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangChange, onBack, onLogout, onCreatePost }) {
   const [active, setActive] = useState('profile');
   const [editing, setEditing] = useState(false);
+  const [myPosts] = useState(() => getStoredList('kb_my_posts'));
+  const [savedPosts] = useState(() => getStoredList('kb_saved_posts'));
   const [profile, setProfile] = useState(() => {
     try {
       const saved = localStorage.getItem('kb_profile');
@@ -321,18 +322,27 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
             <div>
               <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'मेरी पोस्ट' : 'My Posts'}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {MY_POSTS.map((p) => (
-                  <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', borderRadius: 14, border: '1px solid #ebe3da', background: '#faf8f5' }}>
-                    <div>
-                      <strong style={{ fontSize: 15 }}>{p.title}</strong>
-                      <div style={{ fontSize: 13, color: '#087d28', fontWeight: 700 }}>{p.price}</div>
+                {myPosts.length === 0 ? (
+                  <p style={{ color: '#5b534b', fontSize: 14, background: '#faf8f5', padding: 18, borderRadius: 14, border: '1px solid #ebe3da' }}>
+                    {isHi ? 'अभी आपने कोई पोस्ट नहीं बनाई है।' : 'You have not created any posts yet.'}
+                  </p>
+                ) : (
+                  myPosts.map((p) => (
+                    <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', borderRadius: 14, border: '1px solid #ebe3da', background: '#faf8f5', gap: 12 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                        {p.image && <img src={p.image} alt={p.title} style={{ width: 56, height: 56, borderRadius: 10, objectFit: 'cover' }} />}
+                        <div>
+                          <strong style={{ fontSize: 15 }}>{p.title}</strong>
+                          <div style={{ fontSize: 13, color: '#087d28', fontWeight: 700 }}>{p.price}</div>
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: 12.5 }}>
+                        <span>👁 {p.views || 0}</span>
+                        <span style={{ background: '#eaf5e9', color: '#087d28', padding: '4px 10px', borderRadius: 999, fontWeight: 700 }}>{p.status || 'सक्रिय'}</span>
+                      </div>
                     </div>
-                    <div style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: 12.5 }}>
-                      <span>👁 {p.views}</span>
-                      <span style={{ background: '#eaf5e9', color: '#087d28', padding: '4px 10px', borderRadius: 999, fontWeight: 700 }}>{p.status}</span>
-                    </div>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
           )}
@@ -341,15 +351,24 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
             <div>
               <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'सेव की हुई पोस्ट' : 'Saved Posts'}</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {SAVED_POSTS.map((p) => (
-                  <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', borderRadius: 14, border: '1px solid #ebe3da', background: '#faf8f5' }}>
-                    <div>
-                      <strong style={{ fontSize: 15 }}>{p.title}</strong>
-                      <div style={{ fontSize: 12.5, color: '#556457' }}>📍 {p.location}</div>
+                {savedPosts.length === 0 ? (
+                  <p style={{ color: '#5b534b', fontSize: 14, background: '#faf8f5', padding: 18, borderRadius: 14, border: '1px solid #ebe3da' }}>
+                    {isHi ? 'अभी कोई सेव की गई पोस्ट नहीं है।' : 'No saved posts yet.'}
+                  </p>
+                ) : (
+                  savedPosts.map((p) => (
+                    <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', borderRadius: 14, border: '1px solid #ebe3da', background: '#faf8f5', gap: 12 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                        {p.image && <img src={p.image} alt={p.title} style={{ width: 56, height: 56, borderRadius: 10, objectFit: 'cover' }} />}
+                        <div>
+                          <strong style={{ fontSize: 15 }}>{p.title}</strong>
+                          <div style={{ fontSize: 12.5, color: '#556457' }}>📍 {p.location}</div>
+                        </div>
+                      </div>
+                      <strong style={{ color: '#087d28', fontSize: 14 }}>{p.price}</strong>
                     </div>
-                    <strong style={{ color: '#087d28', fontSize: 14 }}>{p.price}</strong>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
           )}
