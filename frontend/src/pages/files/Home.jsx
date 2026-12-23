@@ -723,12 +723,13 @@ function Home() {
     else if (showProfile) targetPath = '/profile';
     else if (showAbout) targetPath = '/about';
     else if (selectedListing) targetPath = `/product/${encodeURIComponent(selectedListing.id || 'item')}`;
+    else if (viewCategoryPage) targetPath = `/category/${encodeURIComponent(viewCategoryPage.id || viewCategoryPage.title || 'all')}`;
     else if (activeCategory) targetPath = `/category/${encodeURIComponent(activeCategory.id || activeCategory.title || 'all')}`;
 
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
-  }, [showCreatePost, showProfile, showAbout, activeCategory, selectedListing]);
+  }, [showCreatePost, showProfile, showAbout, viewCategoryPage, activeCategory, selectedListing]);
 
   useEffect(() => {
     const onPopState = () => {
