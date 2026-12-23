@@ -139,6 +139,15 @@ const getSubIcon = (label) => {
 function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle = '', categories = [], onBack, lang = 'hi' }) {
   const isHi = lang === 'hi';
   const [activeCatTitle, setActiveCatTitle] = useState(categoryTitle);
+  const [activeSubcat, setActiveSubcat] = useState(subcategoryTitle);
+  const [activeType, setActiveType] = useState('');
+  const [priceRange, setPriceRange] = useState('all');
+  const [minRating, setMinRating] = useState('all');
+  const [listingType, setListingType] = useState('all');
+  const [selectedTypes, setSelectedTypes] = useState(['Vegetables', 'Fruits']);
+  const [sortBy, setSortBy] = useState('popular');
+  const [wishlist, setWishlist] = useState({});
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   useEffect(() => {
     if (selectedProduct) {
@@ -157,15 +166,6 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
       }
     }
   }, [activeCatTitle, activeSubcat, selectedProduct]);
-  const [activeSubcat, setActiveSubcat] = useState(subcategoryTitle);
-  const [activeType, setActiveType] = useState('');
-  const [priceRange, setPriceRange] = useState('all');
-  const [minRating, setMinRating] = useState('all');
-  const [listingType, setListingType] = useState('all');
-  const [selectedTypes, setSelectedTypes] = useState(['Vegetables', 'Fruits']);
-  const [sortBy, setSortBy] = useState('popular');
-  const [wishlist, setWishlist] = useState({});
-  const [selectedProduct, setSelectedProduct] = useState(null);
   const [email, setEmail] = useState('');
 
   if (selectedProduct) {
