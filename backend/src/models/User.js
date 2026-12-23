@@ -9,6 +9,7 @@ const userSchema = new mongoose.Schema(
     role: { type: String, default: 'सत्यापित किसान' },
     location: { type: String, default: 'इंदौर, मध्य प्रदेश' },
     pincode: { type: String, default: '' },
+    language: { type: String, default: 'hi' },
     walletPoints: { type: Number, default: 50 },
     verified: { type: Boolean, default: true },
   },

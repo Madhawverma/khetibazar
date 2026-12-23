@@ -332,6 +332,14 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                     type="button"
                     onClick={() => {
                       onLangChange?.(l.code);
+                      localStorage.setItem('kb_lang', l.code);
+                      if (profile?.phone) {
+                        fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile`, {
+                          method: 'PUT',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ phone: profile.phone, language: l.code }),
+                        }).catch(() => {});
+                      }
                       notify(`🌐 ${l.label}`);
                     }}
                     style={{

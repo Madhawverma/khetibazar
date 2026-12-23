@@ -674,7 +674,18 @@ function Home() {
     }
   });
   const [selectedListing, setSelectedListing] = useState(null);
-  const [lang, setLang] = useState('hi');
+  const [lang, setLang] = useState(() => localStorage.getItem('kb_lang') || 'hi');
+  const handleLangChange = (next) => {
+    setLang(next);
+    localStorage.setItem('kb_lang', next);
+    if (currentUser?.phone) {
+      fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: currentUser.phone, language: next }),
+      }).catch(() => {});
+    }
+  };
   const [toast, setToast] = useState('');
   const catGridRef = useRef(null);
 
@@ -696,7 +707,7 @@ function Home() {
       <ProfilePage
         user={currentUser || undefined}
         lang={lang}
-        onLangChange={(next) => setLang(next)}
+        onLangChange={handleLangChange}
         onBack={() => setShowProfile(false)}
         onLogout={() => {
           setShowProfile(false);
@@ -868,7 +879,7 @@ function Home() {
                 value={lang}
                 onChange={(e) => {
                   const next = e.target.value;
-                  setLang(next);
+                  handleLangChange(next);
                   const found = LANGUAGES.find((l) => l.code === next);
                   notify(`🌐 ${found?.label || next}`);
                 }}

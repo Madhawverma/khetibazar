@@ -20,6 +20,7 @@ router.get('/', async (req, res) => {
         role: 'सत्यापित किसान',
         location: 'इंदौर, मध्य प्रदेश',
         pincode: '',
+        language: 'hi',
         walletPoints: 50,
       },
     });
@@ -29,7 +30,7 @@ router.get('/', async (req, res) => {
 });
 
 router.put('/', async (req, res) => {
-  const { phone, name, email, location, pincode } = req.body || {};
+  const { phone, name, email, location, pincode, language } = req.body || {};
   const cleanPhone = String(phone || '').replace(/\D/g, '');
   if (!cleanPhone) {
     return res.status(400).json({ success: false, message: 'Phone number is required' });
@@ -50,6 +51,7 @@ router.put('/', async (req, res) => {
       if (email !== undefined) updates.email = String(email).trim().toLowerCase();
       if (location !== undefined) updates.location = String(location).trim();
       if (pincode !== undefined) updates.pincode = String(pincode).trim();
+      if (language !== undefined) updates.language = String(language).trim();
 
       const user = await User.findOneAndUpdate(
         { phone: cleanPhone },
