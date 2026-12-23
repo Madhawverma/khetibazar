@@ -1148,7 +1148,7 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                         alert('कृपया एक श्रेणी चुनें');
                         return;
                       }
-                      if (activeCatObj?.subcategories?.length > 0 && !subcat) {
+                      if (activeCatObj?.subcategories?.length > 0 && !subcategory) {
                         alert('कृपया एक उपश्रेणी चुनें');
                         return;
                       }
