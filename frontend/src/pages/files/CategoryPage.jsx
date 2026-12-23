@@ -378,7 +378,7 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
           </div>
 
           <div className="kb-cp-grid">
-            {filtered.map((item) => (
+            {[].map((item) => (
               <article
                 key={item.id}
                 className="kb-prod-card"
