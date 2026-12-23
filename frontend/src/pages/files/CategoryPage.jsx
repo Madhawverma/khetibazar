@@ -372,24 +372,7 @@ function CategoryPage({ categoryTitle = 'Vegetables & Fruits', subcategoryTitle 
     image: `/machinery/${MACHINERY_FILES[idx]}`,
   }));
 
-  const categoryPosts =
-    activeCatTitle === 'सभी श्रेणियां' || activeCatTitle === 'All Categories'
-      ? [...MACHINERY_POSTS, ...PRODUCTS]
-      : activeCatTitle.includes('मशीनरी')
-      ? activeSubcat
-        ? MACHINERY_POSTS.filter((m) => m.name === activeSubcat)
-        : MACHINERY_POSTS
-      : PRODUCTS.map((p, idx) => ({
-          ...p,
-          id: `${activeCatTitle}-${idx}`,
-          name: `${activeSubcat || activeCatTitle} — पोस्ट #${idx + 1}`,
-          type: activeCatTitle,
-          badge:
-            activeCatTitle.includes('सिंचाई') || activeCatTitle.includes('ज़मीन')
-              ? 'किराये पर'
-              : 'बिक्री के लिए',
-          image: currentCategory?.image || p.image,
-        }));
+  const categoryPosts = [];
 
   const filtered = categoryPosts.filter((p) => {
     if (listingType === 'rent' && p.badge !== 'किराये पर') return false;
