@@ -27,7 +27,14 @@ const SAVED_POSTS = [
 export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangChange, onBack, onLogout, onCreatePost }) {
   const [active, setActive] = useState('profile');
   const [editing, setEditing] = useState(false);
-  const [profile, setProfile] = useState({ ...DEFAULT_USER, ...user });
+  const [profile, setProfile] = useState(() => {
+    try {
+      const saved = localStorage.getItem('kb_profile');
+      return saved ? { ...DEFAULT_USER, ...user, ...JSON.parse(saved) } : { ...DEFAULT_USER, ...user };
+    } catch {
+      return { ...DEFAULT_USER, ...user };
+    }
+  });
   const [toast, setToast] = useState('');
 
   const isHi = lang === 'hi';
@@ -297,6 +304,9 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                   type="button"
                   onClick={() => {
                     setEditing(false);
+                    try {
+                      localStorage.setItem('kb_profile', JSON.stringify(profile));
+                    } catch {}
                     notify(isHi ? 'प्रोफ़ाइल सेव हो गई!' : 'Profile saved!');
                   }}
                   style={{ marginTop: 16, background: '#087d28', color: '#fff', border: 'none', padding: '10px 22px', borderRadius: 10, fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }}

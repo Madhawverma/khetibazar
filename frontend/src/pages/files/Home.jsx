@@ -606,120 +606,9 @@ const CATEGORIES = [
 ];
 
 const LISTINGS = {
-  All: [
-    {
-      title: 'शरबती गेहूं (ग्रेड A)',
-      price: '₹2,450 / क्विंटल',
-      location: 'सीहोर, मध्य प्रदेश',
-      badge: 'बिक्री के लिए',
-      badgeType: 'sale',
-      action: 'विक्रेता से संपर्क करें',
-      image: grainsImg,
-    },
-    {
-      title: 'महिंद्रा 575 DI ट्रैक्टर (45 HP)',
-      price: '₹800 / घंटा',
-      location: 'लुधियाना, पंजाब',
-      badge: 'किराए के लिए',
-      badgeType: 'rent',
-      action: 'मालिक से संपर्क करें',
-      image: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      title: 'शुद्ध A2 गाय का दूध व घी',
-      price: '₹65 / लीटर',
-      location: 'करनाल, हरियाणा',
-      badge: 'बिक्री के लिए',
-      badgeType: 'sale',
-      action: 'विक्रेता से संपर्क करें',
-      image: dairyImg,
-    },
-    {
-      title: 'कंबाइन हार्वेस्टर (मल्टी-क्रॉप)',
-      price: '₹2,200 / एकड़',
-      location: 'हिसार, हरियाणा',
-      badge: 'किराए के लिए',
-      badgeType: 'rent',
-      action: 'मालिक से संपर्क करें',
-      image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
-    },
-  ],
-  Buy: [
-    {
-      title: 'शरबती गेहूं (ग्रेड A)',
-      price: '₹2,450 / क्विंटल',
-      location: 'सीहोर, मध्य प्रदेश',
-      badge: 'बिक्री के लिए',
-      badgeType: 'sale',
-      action: 'विक्रेता से संपर्क करें',
-      image: grainsImg,
-    },
-    {
-      title: 'जैविक कम्पोस्ट पैक (50kg)',
-      price: '₹620 / बोरी',
-      location: 'इंदौर, मध्य प्रदेश',
-      badge: 'बिक्री के लिए',
-      badgeType: 'sale',
-      action: 'विक्रेता से संपर्क करें',
-      image: fertilizerImg,
-    },
-    {
-      title: 'शुद्ध A2 गाय का दूध व घी',
-      price: '₹65 / लीटर',
-      location: 'करनाल, हरियाणा',
-      badge: 'बिक्री के लिए',
-      badgeType: 'sale',
-      action: 'विक्रेता से संपर्क करें',
-      image: dairyImg,
-    },
-    {
-      title: 'ताज़े टमाटर और प्याज़ (थोक)',
-      price: '₹1,800 / क्विंटल',
-      location: 'नासिक, महाराष्ट्र',
-      badge: 'बिक्री के लिए',
-      badgeType: 'sale',
-      action: 'विक्रेता से संपर्क करें',
-      image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
-    },
-  ],
-  Rent: [
-    {
-      title: 'महिंद्रा 575 DI ट्रैक्टर (45 HP)',
-      price: '₹800 / घंटा',
-      location: 'लुधियाना, पंजाब',
-      badge: 'किराए के लिए',
-      badgeType: 'rent',
-      action: 'मालिक से संपर्क करें',
-      image: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      title: 'कंबाइन हार्वेस्टर (मल्टी-क्रॉप)',
-      price: '₹2,200 / एकड़',
-      location: 'हिसार, हरियाणा',
-      badge: 'किराए के लिए',
-      badgeType: 'rent',
-      action: 'मालिक से संपर्क करें',
-      image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      title: 'हैवी ड्यूटी रोटावेटर (7 फीट)',
-      price: '₹550 / घंटा',
-      location: 'जयपुर, राजस्थान',
-      badge: 'किराए के लिए',
-      badgeType: 'rent',
-      action: 'मालिक से संपर्क करें',
-      image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80',
-    },
-    {
-      title: 'सोलर ड्रिप सिंचाई किट',
-      price: '₹4,500 / माह',
-      location: 'पुणे, महाराष्ट्र',
-      badge: 'किराए के लिए',
-      badgeType: 'rent',
-      action: 'मालिक से संपर्क करें',
-      image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80',
-    },
-  ],
+  All: [],
+  Buy: [],
+  Rent: [],
 };
 
 const MANDI_RATES = [
@@ -730,26 +619,7 @@ const MANDI_RATES = [
   { crop: 'आलू', mandi: 'आगरा, उत्तर प्रदेश', price: '₹1,240', unit: '/ क्विंटल', change: '+0.9%', up: true },
 ];
 
-const RENTALS = [
-  {
-    name: 'जॉन डियर 5310 ट्रैक्टर',
-    rate: '₹850 / घंटा',
-    location: 'बठिंडा, पंजाब',
-    image: '/machinery/01_tractor.jpg',
-  },
-  {
-    name: 'मल्टी-क्रॉप हार्वेस्टर',
-    rate: '₹2,400 / एकड़',
-    location: 'करनाल, हरियाणा',
-    image: '/machinery/03_combine_harvester.jpg',
-  },
-  {
-    name: 'पावर रोटावेटर 7 फीट',
-    rate: '₹500 / घंटा',
-    location: 'भोपाल, मध्य प्रदेश',
-    image: '/machinery/04_rotavator.jpg',
-  },
-];
+const RENTALS = [];
 
 const STATS_BY_LANG = {
   hi: [
@@ -833,7 +703,14 @@ function Home() {
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('kb_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [selectedListing, setSelectedListing] = useState(null);
   const [lang, setLang] = useState('hi');
   const [toast, setToast] = useState('');
@@ -855,6 +732,7 @@ function Home() {
   if (showProfile) {
     return (
       <ProfilePage
+        user={currentUser || undefined}
         lang={lang}
         onLangChange={(next) => setLang(next)}
         onBack={() => setShowProfile(false)}
@@ -895,6 +773,9 @@ function Home() {
         onBack={() => setShowAuth(false)}
         onSuccess={(u) => {
           setCurrentUser(u);
+          try {
+            localStorage.setItem('kb_user', JSON.stringify(u));
+          } catch {}
           setShowAuth(false);
         }}
       />
@@ -1125,6 +1006,9 @@ function Home() {
                           label: lang === 'hi' ? 'लॉग आउट' : 'Logout',
                           action: () => {
                             setCurrentUser(null);
+                            try {
+                              localStorage.removeItem('kb_user');
+                            } catch {}
                             notify(lang === 'hi' ? 'लॉग आउट हो गया' : 'Logged out');
                           },
                         },
