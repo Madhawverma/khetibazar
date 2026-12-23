@@ -46,22 +46,22 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
   useEffect(() => {
     if (!/[a-zA-Z]/.test(title)) { setTitleHi(''); return; }
     const timer = setTimeout(() => {
-      fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=${encodeURIComponent(title)}`)
+      fetch(`https://inputtools.google.com/request?text=${encodeURIComponent(title)}&itc=hi-t-i0-und&num=1`)
         .then((r) => r.json())
-        .then((d) => setTitleHi(Array.isArray(d?.[0]) ? d[0].map((x) => x[0]).join('') : ''))
+        .then((d) => setTitleHi(d?.[0] === 'SUCCESS' ? (d?.[1]?.[0]?.[1]?.[0] || '') : ''))
         .catch(() => {});
-    }, 450);
+    }, 350);
     return () => clearTimeout(timer);
   }, [title]);
 
   useEffect(() => {
     if (!/[a-zA-Z]/.test(description)) { setDescHi(''); return; }
     const timer = setTimeout(() => {
-      fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=${encodeURIComponent(description)}`)
+      fetch(`https://inputtools.google.com/request?text=${encodeURIComponent(description)}&itc=hi-t-i0-und&num=1`)
         .then((r) => r.json())
-        .then((d) => setDescHi(Array.isArray(d?.[0]) ? d[0].map((x) => x[0]).join('') : ''))
+        .then((d) => setDescHi(d?.[0] === 'SUCCESS' ? (d?.[1]?.[0]?.[1]?.[0] || '') : ''))
         .catch(() => {});
-    }, 450);
+    }, 350);
     return () => clearTimeout(timer);
   }, [description]);
   const [contactWho, setContactWho] = useState('मुझसे');
