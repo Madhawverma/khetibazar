@@ -10,6 +10,7 @@ import {
   Platform,
 } from 'react-native';
 import { CATEGORIES, PRODUCTS_DATA, RENTALS_DATA } from '../data/homeData';
+import { MACHINERY_DATA } from '../data/machineryData';
 import BottomTabBar from '../components/BottomTabBar';
 
 const SUBCATEGORIES_BY_ID = {
@@ -459,7 +460,12 @@ export default function CategoriesScreen({ onSelectTab }) {
       { name: 'लोकप्रिय', icon: '🔥' },
       { name: 'थोक सौदे', icon: '📦' },
     ];
-    const items = selectedCat.id === 'machinery' ? RENTALS_DATA : [...PRODUCTS_DATA, ...RENTALS_DATA];
+    const items =
+      selectedCat.id === 'machinery'
+        ? selectedSub
+          ? MACHINERY_DATA.filter((m) => m.title.includes(selectedSub) || selectedSub.includes(m.title))
+          : MACHINERY_DATA
+        : [...PRODUCTS_DATA, ...RENTALS_DATA];
 
     return (
       <View style={styles.root}>
@@ -501,7 +507,10 @@ export default function CategoriesScreen({ onSelectTab }) {
           <View style={styles.prodGrid}>
             {items.map((item) => (
               <View key={item.id} style={styles.prodCard}>
-                <Image source={{ uri: item.image }} style={styles.prodImg} />
+                <Image
+                  source={typeof item.image === 'string' ? { uri: item.image } : item.image}
+                  style={styles.prodImg}
+                />
                 <View style={styles.prodBody}>
                   <Text style={styles.badge}>{item.badge}</Text>
                   <Text style={styles.prodTitle} numberOfLines={2}>
