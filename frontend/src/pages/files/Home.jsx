@@ -687,6 +687,14 @@ function Home() {
     }
   };
   const [toast, setToast] = useState('');
+  const openCreatePost = () => {
+    if (!currentUser) {
+      setShowAuth(true);
+      notify(lang === 'hi' ? 'पोस्ट बनाने के लिए पहले लॉगिन करें' : 'Please login first to create a post');
+      return;
+    }
+    setShowCreatePost(true);
+  };
   const [categories, setCategories] = useState(CATEGORIES);
   const [mandiRates, setMandiRates] = useState(MANDI_RATES);
   const catGridRef = useRef(null);
@@ -895,7 +903,7 @@ function Home() {
                 </li>
               ))}
               <li className="kb-nav-item">
-                <button type="button" className="kb-nav-link" onClick={() => setShowCreatePost(true)}>
+                <button type="button" className="kb-nav-link" onClick={openCreatePost}>
                   {t.navCreatePost}
                 </button>
               </li>
@@ -1102,7 +1110,7 @@ function Home() {
               <a href="#home" onClick={() => setMobileMenuOpen(false)}>{lang === 'hi' ? 'होम' : 'Home'}</a>
               <a href="#categories" onClick={() => setMobileMenuOpen(false)}>{lang === 'hi' ? 'उत्पाद' : 'Products'}</a>
               <a href="#machinery" onClick={() => setMobileMenuOpen(false)}>{lang === 'hi' ? 'मशीनरी' : 'Machinery'}</a>
-              <button type="button" onClick={() => { setMobileMenuOpen(false); setShowCreatePost(true); }}>{lang === 'hi' ? '+ पोस्ट बनाएं' : '+ Create Post'}</button>
+              <button type="button" onClick={() => { setMobileMenuOpen(false); openCreatePost(); }}>{lang === 'hi' ? '+ पोस्ट बनाएं' : '+ Create Post'}</button>
               <button type="button" onClick={() => { setMobileMenuOpen(false); setShowAbout(true); }}>{lang === 'hi' ? 'हमारे बारे में' : 'About Us'}</button>
               <button type="button" onClick={() => { setMobileMenuOpen(false); notify(lang === 'hi' ? 'संपर्क करें' : 'Contact'); }}>{lang === 'hi' ? 'संपर्क' : 'Contact'}</button>
               <button type="button" onClick={() => { setMobileMenuOpen(false); setShowAuth(true); }}>{lang === 'hi' ? 'लॉगिन / रजिस्टर' : 'Login / Register'}</button>
@@ -1420,7 +1428,7 @@ function Home() {
           <button
             type="button"
             className="kb-cta-banner-btn"
-            onClick={() => setShowCreatePost(true)}
+            onClick={openCreatePost}
           >
             {t.ctaBtn} &rarr;
           </button>
@@ -1547,7 +1555,7 @@ function Home() {
         lang={lang}
         onAbout={() => setShowAbout(true)}
         onCategories={() => setViewCategoryPage({ title: 'अनाज' })}
-        onCreatePost={() => setShowCreatePost(true)}
+        onCreatePost={openCreatePost}
         onNotify={notify}
       />
 
