@@ -1139,9 +1139,19 @@ export default function CreatePostPage({ categories = [], lang = 'hi', onBack })
                 <button
                   type="button"
                   onClick={() => {
-                    if (step === 1 && !category) {
-                      alert('कृपया एक श्रेणी चुनें');
-                      return;
+                    if (step === 1) {
+                      if (!postType) {
+                        alert('कृपया चुनें कि आप क्या पोस्ट कर रहे हैं');
+                        return;
+                      }
+                      if (!category) {
+                        alert('कृपया एक श्रेणी चुनें');
+                        return;
+                      }
+                      if (activeCatObj?.subcategories?.length > 0 && !subcat) {
+                        alert('कृपया एक उपश्रेणी चुनें');
+                        return;
+                      }
                     }
                     if (step === 2) {
                       if (!title?.trim()) {
