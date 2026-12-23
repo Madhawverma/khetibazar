@@ -283,7 +283,41 @@ export default function LoginPage({ onBack, onSuccess }) {
             <div style={{ flex: 1, height: 1, background: '#e2e8f0' }} />
           </div>
 
-          <button type="button" onClick={() => setSuccessOpen(true)} style={{ width: '100%', padding: 12, borderRadius: 12, border: '1px solid #e2e8f0', background: '#fff', color: '#334155', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, cursor: 'pointer', fontFamily: 'inherit' }}>
+          <button
+            type="button"
+            onClick={() => {
+              const g = window.google?.accounts?.oauth2;
+              if (!g) {
+                showToast('Google Sign-In लोड हो रहा है, कृपया 1 सेकंड बाद पुनः प्रयास करें');
+                return;
+              }
+              const client = g.initTokenClient({
+                client_id: '97201258125-m5mgck1e0g83gbuhrhireb17t080cnpd.apps.googleusercontent.com',
+                scope: 'openid email profile',
+                callback: async (resp) => {
+                  if (!resp?.access_token) return;
+                  try {
+                    const info = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                      headers: { Authorization: `Bearer ${resp.access_token}` },
+                    }).then((r) => r.json());
+                    const userObj = {
+                      name: info.name || 'Kisan',
+                      email: info.email || '',
+                      picture: info.picture || '',
+                      initials: (info.name || 'KB').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
+                    };
+                    localStorage.setItem('kb_user', JSON.stringify(userObj));
+                    onLoginSuccess?.(userObj);
+                    setSuccessOpen(true);
+                  } catch {
+                    showToast('Google लॉगिन में समस्या आई');
+                  }
+                },
+              });
+              client.requestAccessToken();
+            }}
+            style={{ width: '100%', padding: 12, borderRadius: 12, border: '1px solid #e2e8f0', background: '#fff', color: '#334155', fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, cursor: 'pointer', fontFamily: 'inherit' }}
+          >
             Continue with Google
           </button>
         </div>
