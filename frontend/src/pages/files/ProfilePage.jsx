@@ -29,6 +29,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
   const [editing, setEditing] = useState(false);
   const [myPosts] = useState(() => getStoredList('kb_my_posts'));
   const [savedPosts] = useState(() => getStoredList('kb_saved_posts'));
+  const [blockedUsers, setBlockedUsers] = useState(() => getStoredList('kb_blocked_users'));
   const [profile, setProfile] = useState(() => {
     try {
       const saved = localStorage.getItem('kb_profile');
@@ -407,9 +408,46 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
           {active === 'blocked' && (
             <div>
               <h2 style={{ margin: '0 0 14px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'ब्लॉक किए गए लोग' : 'Blocked Users'}</h2>
-              <p style={{ color: '#5b534b', fontSize: 14, background: '#faf8f5', padding: 18, borderRadius: 14, border: '1px solid #ebe3da' }}>
-                {isHi ? 'अभी आपने किसी भी उपयोगकर्ता को ब्लॉक नहीं किया है।' : 'You have not blocked any users yet.'}
-              </p>
+              {blockedUsers.length === 0 ? (
+                <p style={{ color: '#5b534b', fontSize: 14, background: '#faf8f5', padding: 18, borderRadius: 14, border: '1px solid #ebe3da' }}>
+                  {isHi ? 'अभी आपने किसी भी उपयोगकर्ता को ब्लॉक नहीं किया है।' : 'You have not blocked any users yet.'}
+                </p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {blockedUsers.map((u) => (
+                    <div key={u.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderRadius: 12, border: '1px solid #ebe3da', background: '#faf8f5', gap: 12, flexWrap: 'wrap' }}>
+                      <div>
+                        <strong style={{ fontSize: 15, color: '#1b241c' }}>{u.name}</strong>
+                        <div style={{ fontSize: 12.5, color: '#6b6055', marginTop: 2 }}>
+                          {u.location ? `${u.location} • ` : ''}{u.blockedAt || ''}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const updated = blockedUsers.filter((item) => item.name !== u.name);
+                          setBlockedUsers(updated);
+                          localStorage.setItem('kb_blocked_users', JSON.stringify(updated));
+                          notify(isHi ? `${u.name} को अनब्लॉक किया गया` : `${u.name} unblocked`);
+                        }}
+                        style={{
+                          padding: '7px 14px',
+                          borderRadius: 10,
+                          border: '1px solid #d9d0c6',
+                          background: '#ffffff',
+                          color: '#087d28',
+                          fontWeight: 800,
+                          fontSize: 13,
+                          cursor: 'pointer',
+                          fontFamily: 'inherit',
+                        }}
+                      >
+                        {isHi ? 'अनब्लॉक करें' : 'Unblock'}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

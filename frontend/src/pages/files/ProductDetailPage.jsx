@@ -471,7 +471,20 @@ export default function ProductDetailPage({ product, categoryTitle, onBack, lang
               </button>
               <button
                 type="button"
-                onClick={() => showToast(isHi ? 'उपयोगकर्ता ब्लॉक किया गया' : 'User blocked')}
+                onClick={() => {
+                  const sellerName = product.seller || product.author || (isHi ? 'किसान विक्रेता' : 'Kisan Seller');
+                  const blocked = JSON.parse(localStorage.getItem('kb_blocked_users') || '[]');
+                  if (!blocked.some((u) => u.name === sellerName)) {
+                    blocked.unshift({
+                      name: sellerName,
+                      location: product.location || '',
+                      phone: product.phone || '',
+                      blockedAt: new Date().toLocaleDateString(),
+                    });
+                    localStorage.setItem('kb_blocked_users', JSON.stringify(blocked));
+                  }
+                  showToast(isHi ? `${sellerName} को ब्लॉक किया गया` : `${sellerName} blocked`);
+                }}
                 style={{ background: 'none', border: 'none', color: '#617163', cursor: 'pointer', fontFamily: 'inherit' }}
               >
                 ⊘ {isHi ? 'ब्लॉक करें' : 'Block'}
