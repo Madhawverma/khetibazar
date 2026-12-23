@@ -34,7 +34,7 @@ const getSubIcon = (label) => {
 
 export default function CreatePostPage({ categories = [], lang = 'hi', onBack }) {
   const [step, setStep] = useState(1);
-  const [postType, setPostType] = useState('बेचें');
+  const [postType, setPostType] = useState('');
   const [category, setCategory] = useState('');
   const [subcategory, setSubcategory] = useState('');
   const [variety, setVariety] = useState('');
