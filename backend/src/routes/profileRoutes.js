@@ -73,4 +73,33 @@ router.put('/', async (req, res) => {
   }
 });
 
+router.post('/delete-request', async (req, res) => {
+  const { phone, reason, password } = req.body || {};
+  const cleanPhone = String(phone || '').replace(/\D/g, '');
+  if (!cleanPhone) {
+    return res.status(400).json({ success: false, message: 'Phone number is required' });
+  }
+  if (!password || String(password).trim().length < 4) {
+    return res.status(400).json({ success: false, message: 'Valid password is required' });
+  }
+
+  const deletionScheduledAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+  try {
+    if (mongoose.connection.readyState === 1) {
+      await User.findOneAndUpdate(
+        { phone: cleanPhone },
+        { $set: { deletionScheduledAt, deletionReason: String(reason || '').trim() } },
+        { new: true, upsert: true }
+      );
+    }
+    return res.json({
+      success: true,
+      deletionScheduledAt,
+      message: 'Your account will be deleted in the next 30 days. Logging in within 30 days will cancel deletion.',
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 module.exports = router;

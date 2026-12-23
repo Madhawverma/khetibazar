@@ -15,6 +15,8 @@ const userSchema = new mongoose.Schema(
       allowWhatsapp: { type: Boolean, default: true },
       mandiAlerts: { type: Boolean, default: true },
     },
+    deletionScheduledAt: { type: Date, default: null },
+    deletionReason: { type: String, default: '' },
     walletPoints: { type: Number, default: 50 },
     verified: { type: Boolean, default: true },
   },

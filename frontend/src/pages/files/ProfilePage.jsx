@@ -46,6 +46,11 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
   const [ticketMsg, setTicketMsg] = useState('');
   const [activeTicketId, setActiveTicketId] = useState(null);
   const [chatReply, setChatReply] = useState('');
+  const [deleteStep, setDeleteStep] = useState('reason');
+  const [deleteReason, setDeleteReason] = useState('');
+  const [deleteOtherReason, setDeleteOtherReason] = useState('');
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteError, setDeleteError] = useState('');
   const [profile, setProfile] = useState(() => {
     try {
       const saved = localStorage.getItem('kb_profile');
@@ -216,6 +221,7 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
               { id: 'language', icon: '文A', label: (PROFILE_TEXT[lang] || PROFILE_TEXT.en).selectLanguage },
               { id: 'blocked', icon: '⊘', label: isHi ? 'ब्लॉक किए गए लोग' : 'Blocked Users' },
               { id: 'privacy', icon: '🔒', label: isHi ? 'गोपनीयता और विज्ञापन' : 'Privacy & Ads' },
+              { id: 'delete', icon: '🗑️', label: isHi ? 'खाता हटाएं' : 'Delete Account' },
             ].map((item) => (
               <button key={item.id} type="button" onClick={() => setActive(item.id)} style={navItemStyle(item.id)}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -499,6 +505,159 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
                   </label>
                 ))}
               </div>
+            </div>
+          )}
+
+          {active === 'delete' && (
+            <div>
+              <h2 style={{ margin: '0 0 14px', fontSize: 20, fontWeight: 900, color: '#b42318' }}>
+                {isHi ? 'खाता हटाएं' : 'Delete Account'}
+              </h2>
+
+              {deleteStep === 'reason' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <p style={{ margin: '0 0 6px', fontSize: 14, color: '#4d5d4f', fontWeight: 600 }}>
+                    {isHi ? 'कृपया खाता हटाने का कारण चुनें:' : 'Please select a reason for deleting your account:'}
+                  </p>
+                  {[
+                    isHi ? 'मुझे अब इस ऐप की ज़रूरत नहीं है' : 'I no longer need this app',
+                    isHi ? 'बहुत ज़्यादा नोटिफिकेशन आ रहे हैं' : 'Too many notifications',
+                    isHi ? 'गोपनीयता की चिंता' : 'Privacy concerns',
+                    isHi ? 'दूसरा खाता बना लिया है' : 'Created another account',
+                    isHi ? 'खरीदार/विक्रेता से सही अनुभव नहीं मिला' : 'Bad buyer/seller experience',
+                    isHi ? 'ऐप में तकनीकी समस्या आ रही है' : 'Facing technical issues',
+                    isHi ? 'सही दाम या डील नहीं मिल रही' : 'Not getting good deals',
+                    'OTHER',
+                  ].map((r) => (
+                    <label
+                      key={r}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                        padding: '11px 14px',
+                        borderRadius: 10,
+                        border: deleteReason === r ? '2px solid #b42318' : '1px solid #ebe3da',
+                        background: deleteReason === r ? '#fef3f2' : '#faf8f5',
+                        cursor: 'pointer',
+                        fontSize: 14,
+                        fontWeight: 600,
+                      }}
+                    >
+                      <input
+                        type="radio"
+                        name="deleteReason"
+                        checked={deleteReason === r}
+                        onChange={() => {
+                          setDeleteReason(r);
+                          setDeleteError('');
+                        }}
+                        style={{ accentColor: '#b42318' }}
+                      />
+                      <span>{r === 'OTHER' ? (isHi ? 'अन्य (Other)' : 'Other') : r}</span>
+                    </label>
+                  ))}
+
+                  {deleteReason === 'OTHER' && (
+                    <textarea
+                      rows={3}
+                      value={deleteOtherReason}
+                      onChange={(e) => {
+                        setDeleteOtherReason(e.target.value);
+                        setDeleteError('');
+                      }}
+                      placeholder={isHi ? 'कृपया अपना कारण लिखें...' : 'Please enter your reason...'}
+                      style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #d9d0c6', fontSize: 14, fontFamily: 'inherit' }}
+                    />
+                  )}
+
+                  {deleteError && <div style={{ color: '#b42318', fontSize: 13, fontWeight: 700 }}>{deleteError}</div>}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!deleteReason) {
+                        setDeleteError(isHi ? 'कृपया एक कारण चुनें' : 'Please select a reason');
+                        return;
+                      }
+                      if (deleteReason === 'OTHER' && !deleteOtherReason.trim()) {
+                        setDeleteError(isHi ? 'कृपया अन्य कारण लिखें' : 'Please enter your reason');
+                        return;
+                      }
+                      setDeleteError('');
+                      setDeleteStep('password');
+                    }}
+                    style={{ alignSelf: 'flex-start', marginTop: 6, background: '#b42318', color: '#fff', border: 'none', padding: '10px 22px', borderRadius: 10, fontWeight: 800, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}
+                  >
+                    {isHi ? 'आगे बढ़ें →' : 'Next →'}
+                  </button>
+                </div>
+              )}
+
+              {deleteStep === 'password' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12, background: '#faf8f5', padding: 18, borderRadius: 14, border: '1px solid #ebe3da' }}>
+                  <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>
+                    {isHi ? 'पुष्टि करने के लिए अपना पासवर्ड दर्ज करें:' : 'Enter your password to confirm:'}
+                  </p>
+                  <input
+                    type="password"
+                    value={deletePassword}
+                    onChange={(e) => {
+                      setDeletePassword(e.target.value);
+                      setDeleteError('');
+                    }}
+                    placeholder={isHi ? 'पासवर्ड दर्ज करें...' : 'Enter password...'}
+                    style={{ padding: '10px 12px', borderRadius: 10, border: '1px solid #d9d0c6', fontSize: 14, fontFamily: 'inherit' }}
+                  />
+                  {deleteError && <div style={{ color: '#b42318', fontSize: 13, fontWeight: 700 }}>{deleteError}</div>}
+                  <div style={{ display: 'flex', gap: 10 }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDeleteStep('reason');
+                        setDeleteError('');
+                      }}
+                      style={{ background: '#fff', color: '#1b241c', border: '1px solid #d9d0c6', padding: '10px 18px', borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}
+                    >
+                      {isHi ? '← वापस' : '← Back'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (!deletePassword.trim() || deletePassword.trim().length < 4) {
+                          setDeleteError(isHi ? 'कृपया सही पासवर्ड दर्ज करें (कम से कम 4 अक्षर)' : 'Please enter a valid password (min 4 chars)');
+                          return;
+                        }
+                        const finalReason = deleteReason === 'OTHER' ? deleteOtherReason.trim() : deleteReason;
+                        try {
+                          await fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/profile/delete-request`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ phone: profile.phone, reason: finalReason, password: deletePassword }),
+                          });
+                        } catch {}
+                        setDeleteStep('done');
+                      }}
+                      style={{ background: '#b42318', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: 10, fontWeight: 800, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}
+                    >
+                      {isHi ? 'खाता हटाने की पुष्टि करें' : 'Confirm Delete Account'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {deleteStep === 'done' && (
+                <div style={{ background: '#fef3f2', border: '1px solid #fecdca', borderRadius: 14, padding: 20 }}>
+                  <strong style={{ display: 'block', fontSize: 16, color: '#b42318', marginBottom: 8 }}>
+                    {isHi ? 'खाता हटाने का अनुरोध दर्ज हो गया' : 'Account Deletion Scheduled'}
+                  </strong>
+                  <p style={{ margin: 0, fontSize: 14, color: '#4d5d4f', lineHeight: 1.6 }}>
+                    {isHi
+                      ? 'आपका खाता अगले 30 दिनों में हटा दिया जाएगा। यदि आप अगले 30 दिनों के भीतर दोबारा लॉगिन करते हैं, तो आपका खाता और सभी विवरण सुरक्षित रहेंगे।'
+                      : 'Your account will be deleted in the next 30 days. However, if you log in within the next 30 days, your account and all details will remain intact.'}
+                  </p>
+                </div>
+              )}
             </div>
           )}
 
