@@ -320,6 +320,55 @@ export default function ProfilePage({ user = DEFAULT_USER, lang = 'hi', onLangCh
             </div>
           )}
 
+          {active === 'drafts' && (
+            <div>
+              <h2 style={{ margin: '0 0 14px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'ड्राफ़्ट पोस्ट' : 'Draft Posts'}</h2>
+              {(() => {
+                let draft = null;
+                try {
+                  draft = JSON.parse(localStorage.getItem('kb_post_draft') || 'null');
+                } catch {}
+                if (!draft || (!draft.title && !draft.category && !draft.description)) {
+                  return (
+                    <p style={{ color: '#5b534b', fontSize: 14, background: '#faf8f5', padding: 18, borderRadius: 14, border: '1px solid #ebe3da' }}>
+                      {isHi ? 'अभी कोई ड्राफ़्ट पोस्ट सेव नहीं है।' : 'No draft posts saved yet.'}
+                    </p>
+                  );
+                }
+                return (
+                  <div style={{ padding: 16, borderRadius: 14, border: '1px solid #ebe3da', background: '#faf8f5', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                    <div>
+                      <strong style={{ fontSize: 15, color: '#1b241c' }}>{draft.title || (isHi ? 'बिना नाम का ड्राफ़्ट' : 'Untitled Draft')}</strong>
+                      <div style={{ fontSize: 12.5, color: '#6b6055', marginTop: 4 }}>
+                        {draft.category ? `${draft.category} • ` : ''}{draft.description ? draft.description.slice(0, 60) : ''}
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button
+                        type="button"
+                        onClick={() => onCreatePost?.()}
+                        style={{ background: '#087d28', color: '#fff', border: 'none', padding: '8px 14px', borderRadius: 10, fontWeight: 800, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
+                      >
+                        {isHi ? 'पूरा करें →' : 'Resume →'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          localStorage.removeItem('kb_post_draft');
+                          notify(isHi ? 'ड्राफ़्ट हटाया गया' : 'Draft deleted');
+                          setActive('posts');
+                        }}
+                        style={{ background: '#fff', color: '#b42318', border: '1px solid #fecdca', padding: '8px 14px', borderRadius: 10, fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}
+                      >
+                        {isHi ? 'हटाएं' : 'Delete'}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
           {active === 'saved' && (
             <div>
               <h2 style={{ margin: '0 0 16px', fontSize: 20, fontWeight: 900 }}>{isHi ? 'सेव की हुई पोस्ट' : 'Saved Posts'}</h2>
