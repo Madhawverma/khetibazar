@@ -37,8 +37,18 @@ router.get('/categories/:id', (req, res) => {
   return res.json({ success: true, data: cat });
 });
 
-router.get('/mandi-rates', (_req, res) => {
-  res.json({ success: true, data: MANDI_RATES });
+router.get('/mandi-rates', (req, res) => {
+  const loc = String(req.query.location || '').trim().toLowerCase();
+  let rates = [...MANDI_RATES];
+  if (loc) {
+    const tokens = loc.split(/[\s,]+/).filter((w) => w.length > 2);
+    rates.sort((a, b) => {
+      const aMatch = tokens.some((t) => a.mandi.toLowerCase().includes(t)) ? 1 : 0;
+      const bMatch = tokens.some((t) => b.mandi.toLowerCase().includes(t)) ? 1 : 0;
+      return bMatch - aMatch;
+    });
+  }
+  res.json({ success: true, data: rates });
 });
 
 module.exports = router;

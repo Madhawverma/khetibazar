@@ -688,6 +688,7 @@ function Home() {
   };
   const [toast, setToast] = useState('');
   const [categories, setCategories] = useState(CATEGORIES);
+  const [mandiRates, setMandiRates] = useState(MANDI_RATES);
   const catGridRef = useRef(null);
 
   useEffect(() => {
@@ -696,6 +697,20 @@ function Home() {
       .then((res) => {
         if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
           setCategories(res.data);
+        }
+      })
+      .catch(() => {});
+
+    let userLoc = '';
+    try {
+      const p = JSON.parse(localStorage.getItem('kb_profile') || '{}');
+      userLoc = p.location || '';
+    } catch {}
+    fetch(`${import.meta.env.VITE_API_URL || 'https://khetibazar.onrender.com'}/api/market/mandi-rates?location=${encodeURIComponent(userLoc)}`)
+      .then((r) => r.json())
+      .then((res) => {
+        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+          setMandiRates(res.data);
         }
       })
       .catch(() => {});
@@ -1273,7 +1288,7 @@ function Home() {
           </div>
         </div>
         <div className="kb-mandi-grid">
-          {MANDI_RATES.map((rate) => (
+          {mandiRates.map((rate) => (
             <div key={rate.crop} className="kb-mandi-card">
               <div className="kb-mandi-top">
                 <strong>{rate.crop}</strong>
